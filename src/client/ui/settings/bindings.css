@@ -1,0 +1,21 @@
+/* Settings → Controls → Bindings (issue #66, bindingsPanel.ts). */
+.g-binds { z-index: 41; }
+.g-binds__box { width: 600px; max-width: 100%; max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
+.g-binds__tabs { display: flex; gap: 6px; margin: 2px 0 6px; }
+.g-binds__tabs .is-on { background: var(--by-accent); color: var(--by-bg); }
+.g-binds__note { font-size: 12px; margin-bottom: 4px; }
+.g-binds__list { flex: 1 1 auto; min-height: 0; overflow: auto; padding-right: 6px; }
+.g-binds__row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 3px 0; }
+.g-binds__cell { display: inline-flex; align-items: center; gap: 3px; }
+.g-binds__slot { min-width: 118px; justify-content: center; display: inline-flex; align-items: center; gap: 6px; }
+.g-binds__slot .pr-glyph { height: 20px; }
+.g-binds__name { font-size: 12px; color: var(--by-ink-dim); }
+.g-binds__none { color: var(--by-ink-dim); }
+.g-binds__listen { color: var(--by-accent); }
+.g-binds__clear { min-width: 0; padding: 0 7px; }
+.g-binds__clear[disabled] { visibility: hidden; }
+.g-binds__msg { min-height: 26px; margin-top: 6px; font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+@media (max-width: 560px) {
+  .g-binds__row { grid-template-columns: 1fr; }
+}
+.g-set__row [data-m="bindings"] { grid-column: 2 / 4; justify-self: end; }

@@ -1,0 +1,107 @@
+# Headless-Chrome checks (issue #42): render budgets, the autoplay match, the garage loop,
+# online play and the deployable container. Not a required check yet: promote it once it has
+# been green for two weeks without flaking.
+#
+# The runners have no GPU: Chrome draws with SwiftShader (scripts/chrome-gpu.ts picks it on
+# Linux). Draw calls, triangles and lights are counts, so check:budget holds there. Timing
+# checks (check:perf, bench:render, bench:server) never run in CI: those numbers come from the
+# M1 Pro and the RTX PC only.
+name: Browser checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/client/**'
+      - 'src/shared/**'
+      - 'public/**'
+      - 'index.html'
+      - 'vite.config.ts'
+      # check:online and check:deploy run the server, the container and the check scripts
+      - 'server/**'
+      - 'scripts/**'
+      - 'Dockerfile'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/browser.yml'
+  workflow_dispatch:
+    inputs:
+      force_failure:
+        description: 'Fail at the end on purpose (tests the screenshot and log upload)'
+        type: boolean
+        default: false
+
+# A new push to a PR cancels its superseded run; a manual run and the nightly one on main
+# queue behind each other instead of cancelling.
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # bash -eo pipefail: a failing check fails its step through the `tee`
+
+jobs:
+  browser:
+    name: browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      # The scripts launch Chrome with playwright's channel 'chrome' (/opt/google/chrome).
+      # The ubuntu image ships Google Chrome; install it only if a future image does not.
+      - name: Google Chrome
+        run: |
+          if [ ! -x /opt/google/chrome/chrome ]; then npx playwright-core install --with-deps chrome; fi
+          /opt/google/chrome/chrome --version
+          mkdir -p logs
+
+      # Every check runs even when an earlier one failed, so one red run shows all of them.
+      - name: check:budget (draw calls, triangles, lights)
+        if: ${{ !cancelled() }}
+        run: npm run check:budget -- --shots=shots/budget 2>&1 | tee logs/check-budget.log
+      - name: check:browser (autoplay match)
+        if: ${{ !cancelled() }}
+        run: npm run check:browser 2>&1 | tee logs/check-browser.log
+      - name: check:ui (garage loop)
+        if: ${{ !cancelled() }}
+        run: npm run check:ui 2>&1 | tee logs/check-ui.log
+      - name: check:online (server + three pages)
+        if: ${{ !cancelled() }}
+        run: npm run check:online 2>&1 | tee logs/check-online.log
+      # check:deploy = deploy-check.mjs (builds the Docker image itself) && accounts-check.mjs.
+      # npm appends `-- --no-build` to the LAST command only, so accounts-check reuses the
+      # dist/ and dist-server/ that build:deploy just made; the image is still built.
+      - name: build:deploy
+        if: ${{ !cancelled() }}
+        run: npm run build:deploy 2>&1 | tee logs/build-deploy.log
+      - name: check:deploy (container, TLS proxy, pilot accounts)
+        if: ${{ !cancelled() }}
+        run: npm run check:deploy -- --no-build 2>&1 | tee logs/check-deploy.log
+
+      - name: Forced failure (workflow_dispatch input)
+        if: ${{ !cancelled() && inputs.force_failure }}
+        run: |
+          echo "force_failure was set: failing on purpose to test the artifact upload"
+          exit 1
+
+      - name: Upload screenshots and logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            shots/
+            browser-check/
+            logs/
+          retention-days: 14
+          if-no-files-found: warn

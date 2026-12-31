@@ -1,0 +1,14 @@
+node_modules/
+/dist/
+/browser-check/
+*.log
+/shots/
+/stable/
+.DS_Store
+.impeccable/
+.claude/
+/dist-server/
+/data/
+/browser-check-*/
+/audio-record/
+/.agent-deploy-check/

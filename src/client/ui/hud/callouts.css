@@ -1,0 +1,30 @@
+/* Callout markers (CalloutLayer.ts): icon over a short label + distance, in the kind's colour. */
+.co {
+  position: absolute; left: 0; top: 0; display: none; flex-direction: column; align-items: center; gap: calc(2px * var(--s));
+  pointer-events: none; will-change: transform, opacity;
+}
+.co-i {
+  position: relative; width: calc(30px * var(--s)); height: calc(30px * var(--s)); color: var(--cc, #fff);
+  filter: drop-shadow(0 2px 0 #000); animation: co-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.co-i .hud-ico { width: 100%; height: 100%; display: block; }
+.co-d {
+  font-size: calc(11px * var(--s)); font-weight: 900; color: var(--cc, #fff); white-space: nowrap; letter-spacing: 0.02em;
+  text-shadow: 0 1px 0 #000, 0 0 3px #000, 1px 0 0 #000, -1px 0 0 #000;
+}
+/* a soft ring that spreads once from the icon when the callout appears */
+.co-i::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--cc, #fff);
+  animation: co-ring 0.9s ease-out both;
+}
+.co-a {
+  position: absolute; left: 50%; top: 50%; width: 0; height: 0; margin: -6px 0 0 -8px; display: none;
+  border-left: 8px solid transparent; border-right: 8px solid transparent; border-bottom: 13px solid var(--cc, #fff);
+  filter: drop-shadow(0 1px 0 #000);
+}
+.co.edge .co-a { display: block; }
+@keyframes co-pop { from { transform: scale(0.2); } to { transform: scale(1); } }
+@keyframes co-ring { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2.2); opacity: 0; } }
+/* reduced motion (issue #61, ui/motion.ts: the OS preference or the game's own setting) */
+:root.by-calm .co-i, :root.by-calm .co-i::after { animation: none; }
+:root.by-calm .co-i::after { display: none; }

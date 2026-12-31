@@ -1,0 +1,20 @@
+/* Issue #80: death recap card (deathRecapCard.ts), left of centre so the kill cam's subject stays in view. */
+.dr-card { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); width: 320px; max-width: calc(100% - 48px); max-height: calc(100% - 140px); overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; cursor: pointer; }
+.dr-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 19px; line-height: 1.15; }
+.dr-who { font-weight: 400; }
+.dr-card .t-red { color: var(--by-team-red-ink); }
+.dr-card .t-blue { color: var(--by-team-blue-ink); }
+.dr-weapon { display: inline-flex; align-items: center; gap: 4px; font-family: var(--by-font-body); font-size: 14px; font-weight: 800; color: var(--by-ink-dim); }
+.dr-ico { width: 22px; height: 22px; color: var(--by-accent); }
+.dr-dur { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px; font-size: 13px; color: var(--by-ink-dim); }
+.dr-dur b { color: var(--by-ink); }
+.dr-bar { display: block; height: 7px; border-radius: 4px; background: rgba(0, 0, 0, 0.4); overflow: hidden; }
+.dr-bar > i { display: block; height: 100%; background: var(--by-bad); }
+.dr-h { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--by-ink-dim); margin-bottom: 2px; }
+.dr-list { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.dr-row { display: flex; justify-content: space-between; gap: 10px; }
+.dr-row > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dr-total { border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 2px; margin-top: 2px; color: var(--by-ink-dim); }
+.dr-broke { font-size: 13px; }
+.dr-tip { font-size: 13px; color: var(--by-accent); }
+.dr-close { font-size: 11px; align-self: flex-end; }

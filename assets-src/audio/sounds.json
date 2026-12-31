@@ -1,0 +1,378 @@
+{
+  "_doc": "Build recipe for every sampled sound (scripts/build-audio.mjs). Each sound has a category (its loudness target, peak ceiling and low-pass live in scripts/audio-levels.ts) and 1-6 variants cut from files in assets-src/audio/sources/<pack>/. Variant fields: src (pack/file), start (s, default 0), dur (max length in s after the start, after the leading silence is trimmed), rate (build-time speed/pitch, 1 = as recorded), trimDb (leading/trailing silence threshold relative to the variant's own peak, default -40), lowpass (Hz, overrides the category's). A sound with loop: true is cut into a seamless loop (crossfaded end into start). Licences: assets-src/audio/credits.json. The game's mapping from events to these ids is src/client/audio/soundTable.ts.",
+  "sounds": {
+    "rivet": { "category": "weapon", "variants": [
+      { "src": "rd-bang/shot_01.ogg", "dur": 0.26, "rate": 1.12 },
+      { "src": "rd-bang/shot_02.ogg", "dur": 0.24, "rate": 1.1 },
+      { "src": "rd-bang/shot_03.ogg", "dur": 0.22, "rate": 1.14 },
+      { "src": "tabasco-guns/cz.flac", "start": 4.05, "dur": 0.22, "rate": 1.25, "trimDb": -20 }
+    ] },
+    "stitch": { "category": "weapon", "variants": [
+      { "src": "rd-bang/shot_01.ogg", "dur": 0.18, "rate": 1.3 },
+      { "src": "rd-bang/shot_02.ogg", "dur": 0.17, "rate": 1.26 },
+      { "src": "rd-bang/shot_03.ogg", "dur": 0.16, "rate": 1.34 },
+      { "src": "tabasco-guns/cz.flac", "start": 5.538, "dur": 0.16, "rate": 1.4, "trimDb": -20 }
+    ] },
+    "hammer": { "category": "weapon", "variants": [
+      { "src": "tabasco-guns/cz.flac", "start": 0.229, "dur": 0.3, "rate": 0.94, "trimDb": -20 },
+      { "src": "tabasco-guns/cz.flac", "start": 2.821, "dur": 0.3, "rate": 0.92, "trimDb": -20 },
+      { "src": "tabasco-guns/cz.flac", "start": 4.05, "dur": 0.3, "rate": 0.95, "trimDb": -20 },
+      { "src": "tabasco-guns/cz.flac", "start": 5.538, "dur": 0.3, "rate": 0.93, "trimDb": -20 }
+    ] },
+    "churn": { "category": "weapon", "variants": [
+      { "src": "tabasco-guns/cz.flac", "start": 0.229, "dur": 0.14, "rate": 1.18, "trimDb": -20 },
+      { "src": "tabasco-guns/cz.flac", "start": 2.821, "dur": 0.14, "rate": 1.15, "trimDb": -20 },
+      { "src": "tabasco-guns/cz.flac", "start": 4.05, "dur": 0.14, "rate": 1.2, "trimDb": -20 },
+      { "src": "tabasco-guns/cz.flac", "start": 5.538, "dur": 0.14, "rate": 1.16, "trimDb": -20 }
+    ] },
+    "dartline": { "category": "weapon", "variants": [
+      { "src": "tabasco-guns/sks.flac", "start": 0.344, "dur": 0.42, "rate": 1.1, "trimDb": -20 },
+      { "src": "tabasco-guns/sks.flac", "start": 2.29, "dur": 0.42, "rate": 1.08, "trimDb": -20 },
+      { "src": "tabasco-guns/sks.flac", "start": 6.0, "dur": 0.42, "rate": 1.12, "trimDb": -20 },
+      { "src": "tabasco-guns/sks.flac", "start": 7.703, "dur": 0.42, "rate": 1.1, "trimDb": -20 }
+    ] },
+    "piercer": { "category": "weapon", "variants": [
+      { "src": "tabasco-guns/sks.flac", "start": 9.715, "dur": 0.5, "rate": 0.86, "trimDb": -20 },
+      { "src": "tabasco-guns/sks.flac", "start": 11.452, "dur": 0.5, "rate": 0.84, "trimDb": -20 },
+      { "src": "tabasco-guns/sks.flac", "start": 12.719, "dur": 0.5, "rate": 0.87, "trimDb": -20 },
+      { "src": "tabasco-guns/sks.flac", "start": 3.336, "dur": 0.5, "rate": 0.85, "trimDb": -20 }
+    ] },
+    "longshot": { "category": "weapon", "variants": [
+      { "src": "tabasco-guns/mosin.flac", "start": 0.436, "dur": 0.9, "trimDb": -20 },
+      { "src": "tabasco-guns/mosin.flac", "start": 3.563, "dur": 0.9, "rate": 0.97, "trimDb": -20 },
+      { "src": "tabasco-guns/mosin.flac", "start": 5.979, "dur": 0.9, "rate": 1.02, "trimDb": -20 },
+      { "src": "tabasco-guns/mosin.flac", "start": 8.841, "dur": 0.9, "rate": 0.99, "trimDb": -20 }
+    ] },
+    "slugger": { "category": "weapon", "variants": [
+      { "src": "tabasco-guns/mosin.flac", "start": 12.181, "dur": 0.7, "rate": 0.8, "trimDb": -20 },
+      { "src": "tabasco-guns/mosin.flac", "start": 0.436, "dur": 0.7, "rate": 0.78, "trimDb": -20 },
+      { "src": "tabasco-guns/mosin.flac", "start": 5.979, "dur": 0.7, "rate": 0.82, "trimDb": -20 }
+    ] },
+    "needle": { "category": "weapon", "variants": [
+      { "src": "rd-scifi50/shoot_01.ogg", "dur": 0.2 },
+      { "src": "rd-scifi50/shoot_02.ogg", "dur": 0.15, "rate": 0.9 },
+      { "src": "rd-100/shot_02.ogg", "dur": 0.22, "rate": 1.2 }
+    ] },
+    "skipper": { "category": "weapon", "variants": [
+      { "src": "rd-bang/shot_01.ogg", "dur": 0.3, "rate": 0.92 },
+      { "src": "rd-bang/shot_02.ogg", "dur": 0.28, "rate": 0.9 },
+      { "src": "rd-bang/shot_03.ogg", "dur": 0.26, "rate": 0.94 }
+    ] },
+    "pepper": { "category": "weapon", "variants": [
+      { "src": "tabasco-guns/shotty.flac", "dur": 0.4, "rate": 1.18 },
+      { "src": "tabasco-guns/shotty.flac", "dur": 0.4, "rate": 1.26 },
+      { "src": "tabasco-guns/shotty.flac", "dur": 0.4, "rate": 1.12 }
+    ] },
+    "slag": { "category": "weapon", "variants": [
+      { "src": "tabasco-guns/shotty.flac", "dur": 0.6, "rate": 0.84 },
+      { "src": "tabasco-guns/shotty.flac", "dur": 0.6, "rate": 0.8 },
+      { "src": "rd-bang/cannon_03.ogg", "dur": 0.6, "rate": 1.05 }
+    ] },
+    "fizz": { "category": "weapon", "variants": [
+      { "src": "rd-bang/cannon_05.ogg", "dur": 0.35, "rate": 1.5 },
+      { "src": "rd-bang/cannon_04.ogg", "dur": 0.35, "rate": 1.55 },
+      { "src": "rd-bang/cannon_03.ogg", "dur": 0.35, "rate": 1.45 }
+    ] },
+    "volley": { "category": "weapon", "variants": [
+      { "src": "rd-scifi50/rocket_01.ogg", "dur": 0.55 },
+      { "src": "kenney-scifi/thrusterFire_000.ogg", "start": 0.05, "dur": 0.5 },
+      { "src": "kenney-scifi/thrusterFire_003.ogg", "start": 0.05, "dur": 0.5, "rate": 1.1 },
+      { "src": "rd-scifi50/rocket_01.ogg", "dur": 0.5, "rate": 1.12 }
+    ] },
+    "haymaker": { "category": "weapon", "variants": [
+      { "src": "cannon/cannon_fire.ogg", "dur": 1.1 },
+      { "src": "rd-bang/cannon_02.ogg", "dur": 1.0 },
+      { "src": "rd-bang/cannon_01.ogg", "dur": 0.9, "rate": 0.9 }
+    ] },
+    "thumper": { "category": "weapon", "variants": [
+      { "src": "rd-bang/cannon_04.ogg", "dur": 0.6, "rate": 0.8 },
+      { "src": "rd-bang/cannon_05.ogg", "dur": 0.6, "rate": 0.78 },
+      { "src": "rd-bang/bang_03.ogg", "dur": 0.6, "rate": 0.9 }
+    ] },
+    "scatterpack": { "category": "weapon", "variants": [
+      { "src": "rd-bang/cannon_02.ogg", "dur": 0.8, "rate": 0.92 },
+      { "src": "rd-bang/bang_09.ogg", "dur": 0.8, "rate": 0.85 },
+      { "src": "rd-bang/cannon_01.ogg", "dur": 0.8, "rate": 0.82 }
+    ] },
+    "zapper": { "category": "weapon", "variants": [
+      { "src": "kenney-scifi/laserSmall_000.ogg", "dur": 0.24 },
+      { "src": "kenney-scifi/laserSmall_001.ogg", "dur": 0.24 },
+      { "src": "kenney-scifi/laserSmall_002.ogg", "dur": 0.28 },
+      { "src": "kenney-scifi/laserSmall_003.ogg", "dur": 0.28 },
+      { "src": "kenney-scifi/laserSmall_004.ogg", "dur": 0.3 }
+    ] },
+    "sparkler": { "category": "weapon", "variants": [
+      { "src": "kenney-scifi/laserRetro_000.ogg", "dur": 0.24 },
+      { "src": "kenney-scifi/laserRetro_001.ogg", "dur": 0.24 },
+      { "src": "kenney-scifi/laserRetro_002.ogg", "dur": 0.25 },
+      { "src": "kenney-scifi/laserRetro_003.ogg", "dur": 0.25 },
+      { "src": "kenney-scifi/laserRetro_004.ogg", "dur": 0.25 }
+    ] },
+    "lancet": { "category": "weapon", "variants": [
+      { "src": "kenney-scifi/laserLarge_000.ogg", "dur": 0.45 },
+      { "src": "kenney-scifi/laserLarge_001.ogg", "dur": 0.45 },
+      { "src": "kenney-scifi/laserLarge_002.ogg", "dur": 0.45 },
+      { "src": "kenney-scifi/laserLarge_003.ogg", "dur": 0.45 },
+      { "src": "kenney-scifi/laserLarge_004.ogg", "dur": 0.45 }
+    ] },
+    "arc": { "category": "weapon", "variants": [
+      { "src": "electricity/hit.flac", "dur": 0.5 },
+      { "src": "kenney-digital/zap1.mp3", "dur": 0.5 },
+      { "src": "kenney-digital/zap2.mp3", "dur": 0.5 }
+    ] },
+    "arcJump": { "category": "impact", "variants": [
+      { "src": "electricity/hit.flac", "dur": 0.25, "rate": 1.25 },
+      { "src": "kenney-digital/zap2.mp3", "dur": 0.3, "rate": 1.3 },
+      { "src": "kenney-digital/zap1.mp3", "dur": 0.3, "rate": 1.25 }
+    ] },
+    "spritz": { "category": "weapon", "variants": [
+      { "src": "kenney-scifi/thrusterFire_004.ogg", "start": 0.05, "dur": 0.35, "rate": 1.25 },
+      { "src": "kenney-scifi/thrusterFire_002.ogg", "start": 0.05, "dur": 0.35, "rate": 1.35 },
+      { "src": "catchfire/flame.ogg", "dur": 0.35, "rate": 1.3 }
+    ] },
+    "pal": { "category": "weapon", "variants": [
+      { "src": "rd-bang/shot_01.ogg", "dur": 0.2, "rate": 1.35 },
+      { "src": "rd-bang/shot_02.ogg", "dur": 0.2, "rate": 1.32 },
+      { "src": "rd-bang/shot_03.ogg", "dur": 0.2, "rate": 1.38 }
+    ] },
+    "flameStart": { "category": "weapon", "variants": [
+      { "src": "catchfire/flame.ogg", "dur": 0.45 }
+    ] },
+    "flameLoop": { "category": "weaponLoop", "loop": true, "variants": [
+      { "src": "kenney-scifi/thrusterFire_001.ogg", "start": 1.0, "dur": 2.4 }
+    ] },
+    "beamOn": { "category": "weapon", "variants": [
+      { "src": "kenney-scifi/forceField_000.ogg", "dur": 0.6 },
+      { "src": "kenney-scifi/forceField_002.ogg", "dur": 0.6 }
+    ] },
+    "beamLoop": { "category": "weaponLoop", "loop": true, "variants": [
+      { "src": "laserbeam/laserbeam.flac", "start": 0.3, "dur": 2.4, "lowpass": 5000 }
+    ] },
+    "beamOff": { "category": "weapon", "variants": [
+      { "src": "kenney-digital/phaserDown1.mp3", "dur": 0.4 },
+      { "src": "kenney-digital/phaserDown3.mp3", "dur": 0.4 }
+    ] },
+    "whirr": { "category": "weaponLoop", "loop": true, "variants": [
+      { "src": "kenney-scifi/engineCircular_000.ogg", "start": 0.5, "dur": 2.0 }
+    ] },
+    "hitMetal": { "category": "impact", "variants": [
+      { "src": "kenney-scifi/impactMetal_000.ogg", "dur": 0.3 },
+      { "src": "kenney-scifi/impactMetal_001.ogg", "dur": 0.35 },
+      { "src": "kenney-scifi/impactMetal_002.ogg", "dur": 0.25 },
+      { "src": "kenney-scifi/impactMetal_003.ogg", "dur": 0.35 },
+      { "src": "kenney-scifi/impactMetal_004.ogg", "dur": 0.22 }
+    ] },
+    "hitMe": { "category": "impact", "variants": [
+      { "src": "rd-breaking/bfh1_metal_hit_02.ogg", "dur": 0.3 },
+      { "src": "rd-breaking/bfh1_metal_hit_04.ogg", "dur": 0.25 },
+      { "src": "rd-breaking/bfh1_metal_hit_05.ogg", "dur": 0.25 },
+      { "src": "rd-metalwood/metal_slam_01.ogg", "dur": 0.35 }
+    ] },
+    "hitTick": { "category": "ui", "variants": [
+      { "src": "kenney-interface/tick_001.ogg", "dur": 0.12 },
+      { "src": "kenney-interface/tick_002.ogg", "dur": 0.12 },
+      { "src": "kenney-interface/tick_004.ogg", "dur": 0.12 }
+    ] },
+    "hitWorld": { "category": "impact", "variants": [
+      { "src": "rd-breaking/bfh1_hit_01.ogg", "dur": 0.3 },
+      { "src": "rd-breaking/bfh1_hit_03.ogg", "dur": 0.2 },
+      { "src": "rd-breaking/bfh1_hit_06.ogg", "dur": 0.27 },
+      { "src": "rd-breaking/bfh1_hit_08.ogg", "dur": 0.2 },
+      { "src": "rd-breaking/bfh1_hit_13.ogg", "dur": 0.25 }
+    ] },
+    "ricochet": { "category": "impact", "variants": [
+      { "src": "kenney-digital/phaserDown2.mp3", "dur": 0.26 },
+      { "src": "kenney-digital/phaserDown3.mp3", "dur": 0.3, "rate": 1.1 },
+      { "src": "kenney-scifi/impactMetal_004.ogg", "dur": 0.2, "rate": 1.3 }
+    ] },
+    "explosion": { "category": "explosion", "variants": [
+      { "src": "kenney-scifi/explosionCrunch_000.ogg", "dur": 0.75 },
+      { "src": "kenney-scifi/explosionCrunch_001.ogg", "dur": 1.0 },
+      { "src": "kenney-scifi/explosionCrunch_002.ogg", "dur": 1.0 },
+      { "src": "kenney-scifi/explosionCrunch_003.ogg", "dur": 1.0 },
+      { "src": "kenney-scifi/explosionCrunch_004.ogg", "dur": 1.1 }
+    ] },
+    "explosionSmall": { "category": "explosion", "variants": [
+      { "src": "explosions4/explosion2.ogg", "dur": 0.6 },
+      { "src": "explosions4/explosions4.ogg", "dur": 0.55 },
+      { "src": "kenney-scifi/explosionCrunch_000.ogg", "dur": 0.5, "rate": 1.25 }
+    ] },
+    "explosionBig": { "category": "explosion", "variants": [
+      { "src": "mechexpl/mechanical_explosion.flac", "dur": 1.2 },
+      { "src": "kenney-scifi/lowFrequency_explosion_000.ogg", "dur": 1.3 },
+      { "src": "kenney-scifi/lowFrequency_explosion_001.ogg", "dur": 0.65 },
+      { "src": "rd-scifi50/explosion_01.ogg", "dur": 0.9 }
+    ] },
+    "slugHit": { "category": "impact", "variants": [
+      { "src": "cannon/cannon_hit.ogg", "dur": 0.8 },
+      { "src": "rd-metalwood/metal_sheet_03.ogg", "dur": 0.47 },
+      { "src": "cannon/cannon_hit.ogg", "dur": 0.7, "rate": 1.15 }
+    ] },
+    "clusterPop": { "category": "explosion", "variants": [
+      { "src": "rd-bang/fw_01.ogg", "dur": 0.7 },
+      { "src": "rd-bang/fw_05.ogg", "dur": 0.7 }
+    ] },
+    "bomblet": { "category": "impact", "variants": [
+      { "src": "rd-bang/bang_02.ogg", "dur": 0.45, "rate": 1.2 },
+      { "src": "rd-bang/bang_04.ogg", "dur": 0.45, "rate": 1.2 },
+      { "src": "rd-bang/bang_05.ogg", "dur": 0.45, "rate": 1.2 }
+    ] },
+    "moduleBreak": { "category": "impact", "variants": [
+      { "src": "rd-breaking/bfh1_metal_falling_01.ogg", "dur": 0.8 },
+      { "src": "rd-breaking/bfh1_metal_falling_02.ogg", "dur": 0.6 },
+      { "src": "rd-100/metal_10.ogg", "dur": 0.45 },
+      { "src": "rd-100/metal_07.ogg", "dur": 0.55 }
+    ] },
+    "propBreak": { "category": "impact", "variants": [
+      { "src": "rd-breaking/bfh1_breaking_01.ogg", "dur": 0.9 },
+      { "src": "rd-breaking/bfh1_breaking_03.ogg", "dur": 0.4 },
+      { "src": "rd-breaking/bfh1_misc_02.ogg", "dur": 0.6 }
+    ] },
+    "engineWheels": { "category": "movement", "loop": true, "variants": [
+      { "src": "carloops/loop_0.flac", "dur": 0.84, "rate": 0.72, "lowpass": 2500 }
+    ] },
+    "engineTracks": { "category": "movement", "loop": true, "variants": [
+      { "src": "carloops/loop_0.flac", "dur": 0.84, "rate": 0.5, "lowpass": 1800 }
+    ] },
+    "engineHover": { "category": "movement", "loop": true, "variants": [
+      { "src": "kenney-scifi/spaceEngineSmall_000.ogg", "start": 0.5, "dur": 3.0, "lowpass": 4000 }
+    ] },
+    "roll": { "category": "movement", "loop": true, "variants": [
+      { "src": "rd-loops/rolling.ogg", "dur": 1.0, "lowpass": 4000 }
+    ] },
+    "step": { "category": "step", "variants": [
+      { "src": "stomp/stomp.flac", "dur": 0.45 },
+      { "src": "stomp/stomp.flac", "dur": 0.45, "rate": 0.92 },
+      { "src": "stomp/stomp.flac", "dur": 0.45, "rate": 1.08 },
+      { "src": "kenney-rpg/footstep01.ogg", "dur": 0.22, "rate": 0.75 },
+      { "src": "kenney-rpg/footstep03.ogg", "dur": 0.24, "rate": 0.75 },
+      { "src": "kenney-rpg/footstep08.ogg", "dur": 0.2, "rate": 0.72 }
+    ] },
+    "devMine": { "category": "device", "variants": [
+      { "src": "rd-100/switch_01.ogg", "dur": 0.12 },
+      { "src": "rd-100/switch_02.ogg", "dur": 0.14 },
+      { "src": "kenney-rpg/metalClick.ogg", "dur": 0.3 }
+    ] },
+    "mineArm": { "category": "device", "variants": [
+      { "src": "rd-scifi50/beep_03.ogg", "dur": 0.16 }
+    ] },
+    "drain": { "category": "device", "variants": [
+      { "src": "electricity/powerdown.flac", "dur": 0.8 }
+    ] },
+    "tar": { "category": "device", "variants": [
+      { "src": "kenney-scifi/slime_000.ogg", "dur": 0.5 },
+      { "src": "kenney-scifi/slime_001.ogg", "dur": 0.6 }
+    ] },
+    "devDeploy": { "category": "device", "variants": [
+      { "src": "rd-100/machine_03.ogg", "dur": 0.46 },
+      { "src": "rd-scifi50/misc_04.ogg", "dur": 0.6 },
+      { "src": "rd-scifi50/misc_03.ogg", "dur": 0.6 }
+    ] },
+    "turretOn": { "category": "device", "variants": [
+      { "src": "kenney-digital/lowRandom.mp3", "dur": 0.37 },
+      { "src": "kenney-digital/pepSound3.mp3", "dur": 0.3 }
+    ] },
+    "devWall": { "category": "device", "variants": [
+      { "src": "kenney-scifi/forceField_001.ogg", "dur": 0.7 },
+      { "src": "kenney-scifi/forceField_003.ogg", "dur": 0.7 }
+    ] },
+    "devPing": { "category": "device", "variants": [
+      { "src": "kenney-digital/tone1.mp3", "dur": 0.75 }
+    ] },
+    "devVeil": { "category": "device", "variants": [
+      { "src": "kenney-digital/phaseJump1.mp3", "dur": 0.4 },
+      { "src": "kenney-digital/phaseJump3.mp3", "dur": 0.4 }
+    ] },
+    "veilEnd": { "category": "device", "variants": [
+      { "src": "kenney-digital/phaserDown2.mp3", "dur": 0.3 }
+    ] },
+    "callout": { "category": "ui", "variants": [
+      { "src": "kenney-interface/pluck_001.ogg", "dur": 0.3 },
+      { "src": "kenney-interface/pluck_002.ogg", "dur": 0.3 }
+    ] },
+    "pickEnergy": { "category": "pickup", "variants": [
+      { "src": "kenney-digital/powerUp3.mp3", "dur": 0.9 },
+      { "src": "kenney-digital/powerUp8.mp3", "dur": 0.4 }
+    ] },
+    "pickRepair": { "category": "pickup", "variants": [
+      { "src": "residue/healthpack.ogg", "dur": 0.9 }
+    ] },
+    "pickAmmo": { "category": "pickup", "variants": [
+      { "src": "residue/ammopickup.ogg", "dur": 0.4 }
+    ] },
+    "pickSpeed": { "category": "pickup", "variants": [
+      { "src": "kenney-digital/phaserUp1.mp3", "dur": 0.4 },
+      { "src": "kenney-digital/phaserUp3.mp3", "dur": 0.4 }
+    ] },
+    "pickupSpawn": { "category": "pickup", "variants": [
+      { "src": "kenney-interface/maximize_004.ogg", "dur": 0.4 }
+    ] },
+    "jumpPad": { "category": "device", "variants": [
+      { "src": "kenney-scifi/thrusterFire_000.ogg", "dur": 0.7, "rate": 1.15 },
+      { "src": "rd-scifi50/teleport_02.ogg", "dur": 0.8 }
+    ] },
+    "elevator": { "category": "device", "variants": [
+      { "src": "rd-scifi50/loop_machine_02.ogg", "dur": 0.8 }
+    ] },
+    "countBeep": { "category": "alert", "variants": [
+      { "src": "rd-scifi50/beep_01.ogg", "dur": 0.2 }
+    ] },
+    "countGo": { "category": "alert", "variants": [
+      { "src": "kenney-interface/confirmation_001.ogg", "dur": 0.5 }
+    ] },
+    "victory": { "category": "alert", "variants": [
+      { "src": "kenney-digital/zapThreeToneUp.mp3", "dur": 1.1 }
+    ] },
+    "defeat": { "category": "alert", "variants": [
+      { "src": "kenney-digital/zapThreeToneDown.mp3", "dur": 1.2 }
+    ] },
+    "draw": { "category": "alert", "variants": [
+      { "src": "kenney-digital/twoTone1.mp3", "dur": 0.8 }
+    ] },
+    "objGood": { "category": "alert", "variants": [
+      { "src": "kenney-interface/confirmation_004.ogg", "dur": 0.6 }
+    ] },
+    "objBad": { "category": "alert", "variants": [
+      { "src": "kenney-interface/bong_001.ogg", "dur": 0.6 }
+    ] },
+    "objNeutral": { "category": "alert", "variants": [
+      { "src": "kenney-interface/question_001.ogg", "dur": 0.5 }
+    ] },
+    "killConfirm": { "category": "alert", "variants": [
+      { "src": "kenney-interface/confirmation_003.ogg", "dur": 0.5 }
+    ] },
+    "outOfAmmo": { "category": "alert", "variants": [
+      { "src": "residue/emptyclip.ogg" }
+    ] },
+    "toggleOn": { "category": "ui", "variants": [
+      { "src": "kenney-interface/toggle_001.ogg", "dur": 0.2 }
+    ] },
+    "toggleOff": { "category": "ui", "variants": [
+      { "src": "kenney-interface/toggle_002.ogg", "dur": 0.2 }
+    ] },
+    "warnTone": { "category": "alert", "variants": [
+      { "src": "kenney-interface/glitch_001.ogg", "dur": 0.4 }
+    ] },
+    "uiClick": { "category": "ui", "variants": [
+      { "src": "kenney-interface/click_002.ogg", "dur": 0.12 },
+      { "src": "kenney-interface/click_003.ogg", "dur": 0.12 }
+    ] },
+    "uiHover": { "category": "ui", "variants": [
+      { "src": "kenney-ui/rollover3.flac", "dur": 0.1 },
+      { "src": "kenney-ui/rollover3.flac", "dur": 0.1, "rate": 0.94 }
+    ] },
+    "uiConfirm": { "category": "ui", "variants": [
+      { "src": "kenney-interface/confirmation_002.ogg", "dur": 0.5 }
+    ] },
+    "uiError": { "category": "ui", "variants": [
+      { "src": "kenney-interface/error_004.ogg", "dur": 0.4 }
+    ] },
+    "purchase": { "category": "ui", "variants": [
+      { "src": "rd-rpg80/item_coins_01.ogg", "dur": 0.35 },
+      { "src": "rd-rpg80/item_coins_03.ogg", "dur": 0.45 }
+    ] },
+    "upgrade": { "category": "ui", "variants": [
+      { "src": "kenney-digital/powerUp7.mp3", "dur": 0.4 }
+    ] }
+  }
+}

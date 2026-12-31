@@ -1,0 +1,27 @@
+{
+  "_doc": "Licence record for every source sound in assets-src/audio/sources/<pack>/ (one entry per pack folder; every file in the folder comes from that pack's page). scripts/build-audio.mjs refuses to build when a source file's pack has no entry here, an entry lacks a field, or its licence is not on the allow-list; tests/audio.test.ts checks the shipped manifest against it. Allowed licences: CC0-1.0 (checked on the source page on the date given) or BOLTYARD-own. WAV originals are stored as lossless FLAC to keep the repository small. Human-readable copy: assets-src/CREDITS.md.",
+  "packs": {
+    "kenney-scifi": { "name": "Sci-Fi Sounds", "author": "Kenney (kenney.nl)", "source": "https://opengameart.org/content/sci-fi-sounds", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "kenney-interface": { "name": "Interface Sounds", "author": "Kenney (kenney.nl)", "source": "https://opengameart.org/content/interface-sounds", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "kenney-digital": { "name": "63 Digital sound effects (lasers, phasers, space etc.)", "author": "Kenney (kenney.nl)", "source": "https://opengameart.org/content/63-digital-sound-effects-lasers-phasers-space-etc", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "kenney-ui": { "name": "51 UI sound effects (buttons, switches and clicks)", "author": "Kenney (kenney.nl)", "source": "https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "kenney-rpg": { "name": "50 RPG sound effects", "author": "Kenney (kenney.nl)", "source": "https://opengameart.org/content/50-rpg-sound-effects", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "rd-100": { "name": "100 CC0 SFX", "author": "rubberduck", "source": "https://opengameart.org/content/100-cc0-sfx", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "rd-metalwood": { "name": "100 CC0 metal and wood SFX", "author": "rubberduck", "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "rd-breaking": { "name": "75 CC0 breaking / falling / hit sfx", "author": "rubberduck", "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "rd-bang": { "name": "25 CC0 bang / firework SFX", "author": "rubberduck", "source": "https://opengameart.org/content/25-cc0-bang-firework-sfx", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "rd-scifi50": { "name": "50 CC0 Sci-Fi SFX", "author": "rubberduck", "source": "https://opengameart.org/content/50-cc0-sci-fi-sfx", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "rd-loops": { "name": "30 CC0 SFX loops", "author": "rubberduck", "source": "https://opengameart.org/content/30-cc0-sfx-loops", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "rd-rpg80": { "name": "80 CC0 RPG SFX", "author": "rubberduck", "source": "https://opengameart.org/content/80-cc0-rpg-sfx", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "tabasco-guns": { "name": "Gunshot Sounds", "author": "tabasco", "source": "https://opengameart.org/content/gunshot-sounds", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "cannon": { "name": "Cannon fire / Cannon hit", "author": "thimras", "source": "https://opengameart.org/content/cannon-fire https://opengameart.org/content/cannon-hit", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "explosions4": { "name": "Explosions", "author": "ezduzziteh", "source": "https://opengameart.org/content/explosions-4", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "mechexpl": { "name": "Mechanical Explosion", "author": "spring-spring", "source": "https://opengameart.org/content/mechanical-explosion", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "carloops": { "name": "racing car engine sound loops", "author": "domasx2", "source": "https://opengameart.org/content/racing-car-engine-sound-loops", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "stomp": { "name": "Mech Stomp / Step Sound", "author": "hc", "source": "https://opengameart.org/content/mech-stomp-step-sound", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "laserbeam": { "name": "Laser Beam", "author": "frosty ham", "source": "https://opengameart.org/content/laser-beam", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "electricity": { "name": "Electricity Game Sound Pack", "author": "faxcorp", "source": "https://opengameart.org/content/electricity-game-sound-pack", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "catchfire": { "name": "Catching fire", "author": "themightyglider", "source": "https://opengameart.org/content/catching-fire", "licence": "CC0-1.0", "fetched": "2026-11-12" },
+    "residue": { "name": "Residue-sfx", "author": "facadegaikan", "source": "https://opengameart.org/content/residue-sfx", "licence": "CC0-1.0", "fetched": "2026-11-12" }
+  }
+}

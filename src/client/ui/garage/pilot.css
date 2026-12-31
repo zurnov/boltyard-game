@@ -1,0 +1,25 @@
+/* The pilot card (issue #35, PilotCard.ts) and the Pilot record screen's page switches. */
+.g-pilot__box { width: 720px; max-width: calc(100vw - 32px); max-height: calc(100vh - 40px); overflow-y: auto; }
+.g-pilot__title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.g-pilot__name { overflow-wrap: anywhere; }
+.g-pilot__top { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+/* Issue #151: the picture fills the inset panel's content box (inside its padding), not the panel's
+   outer 200 px, so the robot stays inside the frame. */
+.g-pilot__robot { margin: 0; width: 200px; height: 200px; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+.g-pilot__robotimg { display: block; width: 100%; height: 100%; object-fit: contain; }
+.g-pilot__facts { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.g-pilot__stats { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.g-pilot__mtitle { margin-top: 14px; }
+.g-pilot__mrow { display: grid; grid-template-columns: 1fr 2.2fr 0.8fr 0.9fr; gap: 8px; align-items: center; }
+.g-pilot__matches { max-height: 260px; overflow-y: auto; }
+.g-pilot__body .is-bad { color: var(--by-bad); }
+@media (max-width: 640px) {
+  .g-pilot__top { grid-template-columns: 1fr; justify-items: center; }
+}
+/* The Pilot record screen: "Show my pilot page to" and the showcase robot. */
+.g-pagesw { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+.g-pagesw__seg { display: inline-flex; gap: 4px; }
+.g-pagesw select { min-width: 160px; }
+/* A signed-in pilot's name on the results screen or a lobby seat: opens their card. */
+.g-res__pilot { all: unset; cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; }
+.g-res__pilot:hover, .g-res__pilot:focus-visible { color: var(--by-accent); outline: 2px solid var(--by-accent); outline-offset: 2px; }

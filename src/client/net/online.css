@@ -1,0 +1,452 @@
+/* Online panel (net/OnlineFlow.ts): connect form, lobby browser and lobby — plus the in-battle
+   chat line and the network readout. Uses the shared theme tokens (ui/theme/theme.css); team
+   colours are --by-team-red / --by-team-blue. The modal root sits in .ui-layer, which zooms
+   it by --by-ui-scale (ui/scale.ts), so sizes here are in 1280x720 design px. */
+
+/* ---------- box: narrow for Connect, wide for the browser and the lobby */
+.net-modal .net-box { width: min(560px, calc(100vw - 32px)); max-width: none; padding: 20px 22px 18px; }
+.net-modal .net-box.net-box--wide { width: min(1080px, calc(100vw - 32px)); }
+.net-modal [hidden] { display: none !important; }
+.net-status { min-height: 1.4em; }
+.net-status--bad { color: var(--by-bad); }
+.net-status--good { color: var(--by-good); }
+.net-link {
+  border: 0; background: none; padding: 0; cursor: pointer; color: var(--by-accent);
+  font: 800 12px var(--by-font-body); text-decoration: underline; text-underline-offset: 2px;
+}
+.net-link:hover { color: var(--by-primary-top); }
+
+/* ---------- connect */
+.net-intro { margin: -4px 0 14px; }
+.net-form { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.net-field { display: flex; flex-direction: column; gap: 4px; }
+.net-field .by-input { width: 100%; box-sizing: border-box; font-family: var(--by-font-body); }
+.net-connect .net-status { margin-top: 12px; }
+/* "Advanced": the raw server address, closed when the page has its own server */
+.net-adv__summary { cursor: pointer; width: max-content; font-weight: 800; }
+.net-adv__summary:focus-visible { outline: 2px solid var(--by-accent); outline-offset: 2px; border-radius: 4px; }
+.net-adv[open] .net-adv__summary { margin-bottom: 6px; }
+/* Quick match on its way to a lobby: only the introduction, the status line and Cancel */
+.net-connect--joining .net-form, .net-connect--joining [data-net="connect"] { display: none; }
+
+/* ---------- lobby browser */
+.net-bhead { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.net-bhead__title { margin: 0; }
+.net-bhead__server { margin-left: auto; display: flex; align-items: baseline; gap: 10px; }
+.net-close { font-family: var(--by-font-body); font-weight: 900; }
+
+.net-hero { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 12px; }
+.net-hero__card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center;
+  padding: 16px 14px 12px; border-radius: var(--by-radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.18));
+  border: 1px solid rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.net-hero__card--quick { background: radial-gradient(ellipse at 50% 0%, rgba(255, 138, 60, 0.22), transparent 70%), linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.18)); }
+.net-hero__btn { width: 100%; max-width: 300px; }
+.net-hero__card .by-btn--battle { font-size: 28px; letter-spacing: 1.5px; padding: 10px 24px 12px; min-height: 58px; margin: 6px 0 4px; }
+.net-hero__card .by-btn--lg { min-height: 58px; font-size: 22px; margin: 6px 0 4px; }
+.net-hero__card--join { align-items: stretch; }
+.net-hero__label { font-family: var(--by-font-display); font-size: 18px; letter-spacing: 0.5px; text-transform: uppercase; }
+.net-hero__joinrow { display: flex; gap: 8px; }
+.net-roomcode { flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: 3px; text-align: center; font-family: var(--by-font-display); font-weight: 400; font-size: 20px; }
+.net-roomcode::placeholder { color: rgba(185, 179, 162, 0.45); letter-spacing: 3px; }
+.net-hero__joinrow .by-btn { min-height: 38px; }
+
+.net-browser .net-status { margin: 10px 2px 2px; }
+.net-listhead { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px; }
+.net-listhead__title { font-family: var(--by-font-display); font-size: 20px; text-transform: uppercase; letter-spacing: 0.5px; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
+.net-listhead__count { min-height: 22px; padding: 2px 10px; font-size: 13px; }
+
+.net-room {
+  display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr) 52px 70px minmax(0, 0.9fr) 112px 78px;
+  align-items: center; gap: 10px; min-height: 46px;
+}
+.net-room--head { min-height: 0; padding-left: 12px; padding-right: 12px; }
+.net-rooms { max-height: 280px; min-height: 120px; padding-right: 4px; }
+.net-rooms .net-room { padding: 6px 12px; }
+.net-room__name { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.net-room__name b { font-size: 15px; font-weight: 900; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.net-room__mm { display: flex; align-items: center; gap: 9px; min-width: 0; font-weight: 800; line-height: 1.2; }
+.net-room__mm .mt-stack { width: 48px; }
+.net-room__mm .mt-stack.is-pool { width: 56px; }
+.net-room__mmtext { display: flex; flex-direction: column; min-width: 0; }
+.net-room__mmtext > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.net-room__size, .net-room__players { font-size: 17px; }
+.net-room__bots { font-size: 13px; }
+.net-room__state { justify-self: start; font-size: 13px; min-height: 22px; padding: 3px 10px; }
+.net-room__join { justify-self: end; min-width: 70px; }
+.net-kind {
+  flex: none; font: 900 10px var(--by-font-body); text-transform: uppercase; letter-spacing: 1px;
+  padding: 2px 6px; border-radius: 5px; color: var(--by-ink-on-accent); background: var(--by-accent);
+}
+.net-kind--quick { background: var(--by-good); color: var(--by-ink-on-good); }
+.net-rooms__empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 110px;
+  border: 2px dashed rgba(255, 255, 255, 0.12); border-radius: var(--by-radius); text-align: center;
+}
+.net-rooms__empty b { font-family: var(--by-font-display); font-weight: 400; font-size: 20px; letter-spacing: 0.5px; }
+
+/* ---------- lobby: header */
+.net-lhead { display: flex; align-items: center; gap: 16px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 2px solid rgba(0, 0, 0, 0.3); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06); }
+.net-lhead__left { display: flex; align-items: center; gap: 14px; min-width: 0; flex-wrap: wrap; }
+.net-lhead__title { font-family: var(--by-font-display); font-size: 26px; max-width: 360px; line-height: 1; text-transform: uppercase; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.net-lhead__chips { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.net-code-chip { gap: 8px; }
+.net-code-chip__k { font-size: 11px; color: var(--by-ink-dim); text-transform: uppercase; letter-spacing: 1px; }
+.net-code-chip b { font-weight: 400; color: var(--by-accent); letter-spacing: 2px; font-size: 17px; }
+.net-invite-code { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-size: 12px; }
+.net-copied { --b-top: var(--by-good-top); --b-bot: var(--by-good-bot); --b-edge: var(--by-good-edge); --b-ink: var(--by-ink-on-good); text-shadow: none; }
+.net-lhead__match { margin-left: auto; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.net-lhead__matchtext { text-align: right; min-width: 0; }
+.net-lhead__match .mt-stack { width: 66px; }
+.net-lhead__match .mt-stack.is-pool { width: 74px; }
+.net-lhead__mode { font-family: var(--by-font-display); font-size: 22px; line-height: 1.05; color: var(--by-accent); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
+.net-lhead__map { font-size: 14px; color: var(--by-ink); font-weight: 800; }
+.net-vis .net-mini__b { height: 24px; padding: 0 9px; }
+.net-vis .net-mini__b.is-active { --sk: var(--by-accent); }
+
+/* ---------- lobby: layout */
+.net-lgrid {
+  display: grid; grid-template-columns: minmax(0, 1fr) 316px; gap: 12px 16px; align-items: start;
+  grid-template-areas: 'teams side' 'pool chat';
+}
+.net-teams { grid-area: teams; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-width: 0; }
+.net-lside { grid-area: side; }
+.net-pool { grid-area: pool; min-width: 0; }
+.net-lchat { grid-area: chat; }
+
+/* ---------- lobby: map pool */
+.net-pool { display: flex; flex-direction: column; gap: 7px; padding: 9px 10px 10px; border-radius: var(--by-radius); background: rgba(10, 12, 20, 0.3); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35); }
+.net-pool__head { display: flex; align-items: center; gap: 10px; min-height: 24px; }
+.net-pool__summary { font-family: var(--by-font-display); font-size: 16px; letter-spacing: 0.4px; color: var(--by-accent); }
+.net-pool__quick { margin-left: auto; display: flex; gap: 6px; }
+.net-chipbtn {
+  font: 900 11px var(--by-font-body); text-transform: uppercase; letter-spacing: 0.6px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  color: var(--by-ink); border: 1px solid var(--by-edge); background: linear-gradient(180deg, var(--by-panel-3), var(--by-panel-2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 0 var(--by-edge);
+}
+.net-chipbtn:hover { filter: brightness(1.15); border-color: rgba(255, 178, 46, 0.6); }
+.net-chipbtn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--by-edge); }
+.net-pool__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; }
+.net-map {
+  position: relative; display: flex; align-items: stretch; min-width: 0; border-radius: 9px; overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.45); background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2));
+  transition: border-color 0.12s, background-color 0.12s;
+}
+.net-map.is-on { border-color: color-mix(in srgb, var(--by-accent) 75%, #000); background: linear-gradient(180deg, rgba(255, 178, 46, 0.2), rgba(255, 178, 46, 0.06)); box-shadow: inset 0 0 0 1px rgba(255, 178, 46, 0.35); }
+.net-map__toggle {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 5px; text-align: left;
+  border: 0; background: none; color: var(--by-ink); cursor: pointer; font: inherit;
+}
+.net-map__toggle:hover:not(:disabled) { background: rgba(255, 255, 255, 0.07); }
+.net-map__toggle:focus-visible, .net-map__only:focus-visible, .net-chipbtn:focus-visible { outline: 2px solid var(--by-accent); outline-offset: -2px; }
+.net-map__toggle:disabled { cursor: default; }
+.net-map__pic { position: relative; flex: none; width: 66px; }
+.net-map__pic .mt-thumb { width: 66px; }
+.net-map:not(.is-on) .net-map__pic .mt-thumb { filter: saturate(0.55) brightness(0.8); }
+.net-pool.is-readonly .net-map__pic .mt-thumb { filter: none; }
+.net-map__tick {
+  position: absolute; left: -3px; top: -3px; width: 16px; height: 16px; border-radius: 5px; display: grid; place-items: center;
+  background: rgba(10, 12, 18, 0.72); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+.net-map.is-on .net-map__tick { background: var(--by-accent); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); }
+.net-map.is-on .net-map__tick::after { content: ''; width: 8px; height: 4px; margin-top: -3px; border: solid var(--by-ink-on-accent); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+.net-map__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.net-map__name { font-weight: 900; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.net-map__tag { font: 900 8.5px var(--by-font-body); text-transform: uppercase; letter-spacing: 0.6px; padding: 0 4px; margin-right: 5px; border-radius: 4px; color: var(--by-ink-on-good); background: var(--by-good); vertical-align: 1px; }
+.net-map__size { font-size: 11.5px; font-weight: 800; color: var(--by-ink); white-space: nowrap; }
+.net-map__theme { font-size: 11px; font-weight: 700; color: var(--by-ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.net-map__only {
+  position: absolute; right: 0; top: 0; bottom: 0; padding: 0 8px; border: 0; border-left: 1px solid rgba(0, 0, 0, 0.35); cursor: pointer;
+  font: 900 10px var(--by-font-body); text-transform: uppercase; letter-spacing: 0.5px; color: var(--by-ink-dim); background: var(--by-panel);
+  opacity: 0; transition: opacity 0.12s;
+}
+.net-map:hover .net-map__only, .net-map__only:focus-visible { opacity: 1; }
+.net-map__only:hover { color: var(--by-ink-on-accent); background: var(--by-accent); }
+.net-pool.is-readonly .net-map__tick { display: none; }
+/* A guest's toggles are disabled: let the pointer reach the tile and its map preview. */
+.net-pool.is-readonly .net-map__toggle { pointer-events: none; }
+.net-map:focus-visible { outline: 2px solid var(--by-accent); outline-offset: 1px; }
+@media (hover: none) { .net-map__only { opacity: 1; } }
+
+/* ---------- lobby: team columns */
+.net-team {
+  --tc: var(--by-team-red);
+  border-radius: var(--by-radius); overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--tc) 14%, rgba(10, 12, 20, 0.4)), rgba(10, 12, 20, 0.35));
+  border: 2px solid color-mix(in srgb, var(--tc) 55%, var(--by-edge));
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.net-team--blue { --tc: var(--by-team-blue); }
+.net-team__head {
+  display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 12px; min-height: 40px; box-sizing: border-box;
+  background: var(--by-grain), linear-gradient(180deg, color-mix(in srgb, var(--tc) 92%, #fff), color-mix(in srgb, var(--tc) 72%, #000));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+  color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+.net-team__name { font-family: var(--by-font-display); font-size: 20px; text-transform: uppercase; letter-spacing: 0.6px; }
+.net-team__count { font-size: 12px; font-weight: 900; opacity: 0.92; white-space: nowrap; }
+.net-team__join { margin-left: auto; font-size: 12px; padding: 5px 9px 6px; min-height: 26px; }
+.net-team__seats { list-style: none; margin: 0; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.net-team__add { display: flex; align-items: center; gap: 8px; padding: 0 8px 8px; }
+.net-addbot { font-size: 12px; padding: 5px 10px 6px; min-height: 28px; }
+
+.net-seat {
+  display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 8px; box-sizing: border-box;
+  border-radius: 9px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.18));
+  border: 1px solid rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.net-seat.is-you { border-color: var(--by-accent); box-shadow: 0 0 0 1px var(--by-accent), inset 0 0 18px rgba(255, 178, 46, 0.14); background: linear-gradient(180deg, rgba(255, 178, 46, 0.16), rgba(0, 0, 0, 0.16)); }
+.net-seat--bot { background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.22)); }
+.net-seat--empty { background: rgba(0, 0, 0, 0.12); border: 2px dashed rgba(255, 255, 255, 0.12); box-shadow: none; }
+.net-seat__text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.net-seat__name { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 900; font-size: 15px; }
+.net-seat__nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.net-seat__sub { font-size: 12px; font-weight: 800; color: var(--by-ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.net-seat--empty .net-seat__name { color: var(--by-ink-dim); font-weight: 800; }
+.net-seat--empty .net-seat__sub { opacity: 0.8; font-weight: 700; }
+.net-seat--bot .net-seat__name { color: var(--by-silver); }
+.net-seat__ctl { display: flex; align-items: center; gap: 5px; flex: none; }
+/* Issue #149: a player's seat is a grid. Line 1: avatar, name + sub (all the width left over),
+   ready pill, the host's move / kick. Line 2, on another player's seat only: the Muted tag and
+   Mute / Block / Report / Profile, across the whole row (six buttons and the pill do not fit one
+   line of a team column, and the name was squeezed to nothing). Gaps are margins so a missing pill
+   or control leaves no gap. */
+.net-lobby__player { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: 0; row-gap: 4px; height: auto; min-height: 42px; padding: 4px 8px; }
+.net-lobby__player > .net-seat__text { margin-left: 9px; }
+.net-lobby__player > .net-ready-pill, .net-lobby__player > .net-seat__ctl { margin-left: 9px; }
+.net-lobby__player > .net-seat__mod { grid-column: 1 / -1; grid-row: 2; justify-self: start; flex-wrap: wrap; row-gap: 4px; }
+/* The name keeps at least 5 characters before it is ellipsised; the guest tag's "· unverified" gives
+   way first. Nothing on the name line paints past the text column. */
+.net-lobby__player .net-seat__name { overflow: hidden; gap: 4px; }
+.net-lobby__player .net-seat__nm { flex: 0 1 auto; min-width: min(5ch, 100%); }
+.net-lobby__player .net-guest { display: inline-grid; grid-template-columns: max-content minmax(0, max-content); flex: 0 100 auto; }
+.net-guest__note { overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.net-seat__mod .net-muted { flex: none; margin: 0 4px 0 2px; }
+
+/* avatars: a team-coloured token with the initial; bots get a little robot face */
+.net-av {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; box-sizing: border-box;
+  font-family: var(--by-font-display); font-size: 16px; color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tc) 55%, #fff), var(--tc) 60%, color-mix(in srgb, var(--tc) 60%, #000));
+  border: 2px solid var(--by-edge); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
+.net-av--bot {
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 32% 46%, #e8f6ff 0 2.6px, transparent 3.2px),
+    radial-gradient(circle at 68% 46%, #e8f6ff 0 2.6px, transparent 3.2px),
+    linear-gradient(transparent 68%, rgba(0, 0, 0, 0.4) 68% 78%, transparent 78%),
+    linear-gradient(180deg, #7c869e, #4b546c);
+}
+.net-av--empty { background: transparent; border: 2px dashed rgba(255, 255, 255, 0.18); box-shadow: none; }
+.net-crown {
+  flex: none; width: 16px; height: 13px; background: var(--by-gold);
+  clip-path: polygon(0 100%, 0 20%, 25% 55%, 50% 0, 75% 55%, 100% 20%, 100% 100%);
+}
+/* Issue #31: signed-in pilot account vs guest */
+.net-verified { flex: none; font: 900 12px var(--by-font-body); color: var(--by-good); cursor: default; }
+.net-seat__name .pad-mark { flex: none; display: inline-flex; color: var(--by-ink-dim); cursor: default; } /* plays with a controller (issue #68) */
+.net-guest { flex: none; font: 800 9px var(--by-font-body); text-transform: uppercase; letter-spacing: 0.8px; padding: 1px 5px; border-radius: 4px; color: var(--by-ink-dim); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); cursor: default; }
+.net-you { flex: none; font: 900 10px var(--by-font-body); text-transform: uppercase; letter-spacing: 1px; padding: 2px 6px; border-radius: 5px; color: var(--by-ink-on-accent); background: var(--by-accent); }
+.net-ready-pill {
+  flex: none; font: 900 11px var(--by-font-body); text-transform: uppercase; letter-spacing: 0.6px; white-space: nowrap;
+  padding: 3px 8px; border-radius: 999px; color: var(--by-ink-dim); background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.net-ready-pill.is-ready { color: var(--by-ink-on-good); background: var(--by-good); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); }
+.net-skill--easy { color: var(--by-good); }
+.net-skill--normal { color: var(--by-warn); }
+.net-skill--hard { color: var(--by-bad); }
+
+/* small square icon buttons (move / remove) and the mini skill switch */
+.net-ic {
+  flex: none; min-width: 26px; height: 26px; padding: 0 6px; display: grid; place-items: center; cursor: pointer;
+  font: 900 13px var(--by-font-body); color: var(--by-ink); border-radius: 7px; border: 1px solid var(--by-edge);
+  background: linear-gradient(180deg, var(--by-panel-3), var(--by-panel-2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 0 var(--by-edge);
+}
+.net-ic:hover { filter: brightness(1.18); }
+.net-ic:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--by-edge); }
+.net-ic:focus-visible, .net-mini__b:focus-visible, .net-preset:focus-visible { outline: 2px solid var(--by-accent); outline-offset: 2px; }
+.net-ic--bad:hover { background: linear-gradient(180deg, var(--by-danger-top), color-mix(in srgb, var(--by-danger-bot) 85%, #000)); }
+.net-ic--bad.is-armed { background: linear-gradient(180deg, var(--by-danger-top), var(--by-danger-bot)); color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.net-mini { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: rgba(0, 0, 0, 0.4); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5); }
+.net-mini__b {
+  --sk: var(--by-warn);
+  min-width: 22px; height: 22px; padding: 0 6px; border: 0; border-radius: 6px; cursor: pointer;
+  font: 900 11px var(--by-font-body); text-transform: uppercase; letter-spacing: 0.4px; color: var(--by-ink-dim); background: transparent;
+}
+.net-mini__b:hover { color: var(--by-ink); background: rgba(255, 255, 255, 0.08); }
+.net-mini__b--easy { --sk: var(--by-good); }
+.net-mini__b--hard { --sk: var(--by-bad); }
+.net-mini__b.is-active { color: var(--by-ink-on-accent); background: var(--sk); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 1px 0 rgba(0, 0, 0, 0.5); }
+
+/* mute / block / report on other players' seats (issue #38): quiet until hovered */
+.net-seat__mod { display: flex; align-items: center; gap: 4px; flex: none; }
+/* The buttons stay quiet until the row is hovered or focused; the Muted tag beside them (issue #149) does not. */
+.net-seat__mod .net-ic { opacity: 0.55; }
+.net-lobby__player:hover .net-seat__mod .net-ic, .net-seat__mod:focus-within .net-ic { opacity: 1; }
+.net-seat__mod .net-ic { min-width: 0; height: 22px; padding: 0 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
+.net-seat__mod .net-ic.is-on { background: linear-gradient(180deg, var(--by-accent), color-mix(in srgb, var(--by-accent) 72%, #000)); color: var(--by-ink-on-accent); }
+.net-muted { margin-left: 6px; font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.4px; color: var(--by-ink-dim); }
+
+/* the report dialog (ui/common/reportDialog.ts), also over the battle menu */
+.net-report .by-modal__box { max-width: min(420px, 100%); }
+.net-report__reasons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+/* ---------- lobby: chat */
+.net-lchat { display: flex; flex-direction: column; gap: 6px; padding: 8px; border-radius: var(--by-radius); background: rgba(10, 12, 20, 0.38); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4); }
+.net-lchat__log { height: 74px; padding: 0 4px; font-size: 13px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.net-lchat__line.is-sys { color: var(--by-ink-dim); font-style: italic; }
+.net-lchat__from { font-weight: 900; color: var(--by-accent); }
+.net-lchat__from.is-red { color: var(--by-team-red); }
+.net-lchat__from.is-blue { color: var(--by-team-blue); }
+.net-lchat__row { display: flex; gap: 8px; }
+.net-lchat__input { flex: 1; min-width: 0; min-height: 34px; padding: 6px 10px; font-size: 14px; }
+
+/* ---------- lobby: settings panel */
+.net-lside {
+  display: flex; flex-direction: column; gap: 9px; padding: 10px 12px 12px; border-radius: var(--by-radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.2)); border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.net-lside__title { margin: 0; font-size: 17px; }
+.net-lside__note { order: 2; flex: none; font: 900 10px var(--by-font-body); text-transform: uppercase; letter-spacing: 1px; padding: 2px 7px; border-radius: 5px; color: var(--by-ink-dim); background: rgba(0, 0, 0, 0.35); text-shadow: none; }
+.net-lside__title::after { order: 1; }
+.net-lside__note.is-host { color: var(--by-ink-on-accent); background: var(--by-gold); }
+.net-set { display: flex; flex-direction: column; gap: 5px; }
+.net-set__label { font-size: 11px; font-weight: 900; color: var(--by-ink-dim); text-transform: uppercase; letter-spacing: 1px; }
+
+.net-sel { width: 100%; min-height: 36px; padding-top: 6px; padding-bottom: 6px; }
+.net-seg { width: auto; display: flex; }
+.net-seg .by-tab { flex: 1; justify-content: center; font-size: 13px; padding: 6px 4px 7px; border-radius: 9px; }
+.net-presets { display: flex; flex-wrap: wrap; gap: 5px; }
+.net-preset {
+  padding: 5px 9px 6px; cursor: pointer; font-family: var(--by-font-display); font-size: 13px; letter-spacing: 0.4px;
+  color: var(--by-ink); border-radius: 9px; border: 1px solid var(--by-edge);
+  background: linear-gradient(180deg, var(--by-panel-3), var(--by-panel-2)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 0 var(--by-edge);
+}
+.net-preset:hover { filter: brightness(1.15); border-color: rgba(255, 178, 46, 0.6); }
+.net-preset:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--by-edge); }
+/* read-only (not the host / quick play): the setup stays readable, just not clickable */
+.net-lside.is-readonly .by-tab:disabled { opacity: 1; cursor: default; }
+.net-lside.is-readonly .by-tab:disabled:not(.is-active) { opacity: 0.5; }
+.net-lside.is-readonly .by-select:disabled { opacity: 0.85; cursor: default; background: linear-gradient(180deg, var(--by-well-top), var(--by-well-bot)); padding-right: 12px; }
+
+/* ---------- lobby: footer */
+.net-lfoot { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 2px solid rgba(0, 0, 0, 0.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.net-lfoot__status { flex: 1; min-width: 0; font-size: 13px; }
+.net-lfoot__note { font-weight: 900; font-size: 14px; text-align: right; max-width: 360px; }
+.net-lfoot__note.is-good { color: var(--by-good); }
+.net-lfoot__note.is-warn { color: var(--by-warn); }
+.net-ready.is-ready { --b-top: var(--by-good-top); --b-bot: var(--by-good-bot); --b-edge: var(--by-good-edge); --b-ink: var(--by-ink-on-good); text-shadow: none; }
+.net-lfoot .by-btn--lg { min-width: 190px; }
+.net-lfoot__left { display: flex; gap: 8px; flex: none; }
+
+/* ---------- seats: the robot each player brings (issue #19) */
+.net-av--robot { padding: 0; object-fit: contain; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--tc) 35%, var(--by-panel)), var(--by-edge) 72%); }
+.net-rank {
+  display: inline-block; min-width: 15px; margin-left: 4px; padding: 0 4px; border-radius: 4px; text-align: center;
+  font: 900 10px/15px var(--by-font-body); color: var(--by-ink-on-accent); background: var(--by-gold); vertical-align: 1px;
+}
+
+/* ---------- the garage's session chip, bottom bar beside the robot platforms (issue #19) */
+.net-chip { display: flex; align-items: center; gap: 4px; align-self: center; padding: 3px 4px 3px 3px; border-radius: 12px; background: rgba(10, 12, 20, 0.72); border: 1px solid rgba(0, 0, 0, 0.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 2px 0 rgba(0, 0, 0, 0.35); }
+.net-chip[hidden] { display: none; }
+.net-chip__open {
+  display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 8px; border: 0; border-radius: 9px; cursor: pointer;
+  color: var(--by-ink); background: transparent; text-align: left; font-family: var(--by-font-body);
+}
+.net-chip__open:hover { background: rgba(255, 255, 255, 0.08); }
+.net-chip__open:focus-visible, .net-chip__leave:focus-visible { outline: 2px solid var(--by-accent); outline-offset: 2px; }
+.net-chip__dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--by-good); box-shadow: 0 0 0 3px rgba(120, 220, 90, 0.2); }
+.net-chip__txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.net-chip__room { font-size: 13px; font-weight: 900; white-space: nowrap; }
+.net-chip__status { font-size: 11px; font-weight: 800; color: var(--by-ink-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; }
+.net-chip__leave { flex: none; }
+/* issue #119: reconnecting a dropped seat — an amber dot that pulses, and no lobby to open yet */
+.net-chip--reconnecting .net-chip__dot { background: var(--by-accent); box-shadow: 0 0 0 3px rgba(255, 178, 46, 0.22); animation: net-chip-pulse 1s ease-in-out infinite alternate; }
+.net-chip--reconnecting .net-chip__open { cursor: default; }
+.net-chip--reconnecting .net-chip__open:hover { background: transparent; }
+@keyframes net-chip-pulse { from { opacity: 1; } to { opacity: 0.35; } }
+/* reduced motion (issue #61, ui/motion.ts: the OS preference or the game's own setting) */
+:root.by-calm .net-chip--reconnecting .net-chip__dot { animation: none; }
+/* narrow garage: the platforms keep their room, the chip keeps the room code and Leave */
+@container (max-width: 980px) { .net-chip__status { display: none; } }
+
+/* ---------- narrow windows: columns stack */
+@media (max-width: 960px) {
+  .net-lgrid { grid-template-columns: 1fr; grid-template-areas: 'teams' 'side' 'pool' 'chat'; }
+  .net-hero { grid-template-columns: 1fr 1fr; }
+  .net-hero__card--join { grid-column: 1 / -1; }
+  .net-room { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr) 44px 60px 104px 70px; }
+  .net-room__bots, .net-room--head > :nth-child(5) { display: none; }
+}
+@media (max-width: 680px) {
+  .net-teams, .net-hero { grid-template-columns: 1fr; }
+  .net-lhead { flex-direction: column; align-items: flex-start; }
+  .net-lhead__match { margin-left: 0; text-align: left; }
+  .net-room { grid-template-columns: minmax(0, 1fr) 60px 70px; }
+  .net-room__mm, .net-room__size, .net-room__state, .net-room--head > :nth-child(2), .net-room--head > :nth-child(3), .net-room--head > :nth-child(6) { display: none; }
+  .net-lfoot { flex-wrap: wrap; }
+  .net-lfoot__note { text-align: left; }
+}
+
+/* chat line: left side, under the kill feed */
+.ui-layer > .net-chat, .net-chat {
+  position: fixed; left: 16px; top: 44%; z-index: 40; pointer-events: auto;
+  display: flex; align-items: center; gap: 8px; width: min(520px, 60vw);
+  padding: 6px 8px; border-radius: 10px; background: rgba(12, 14, 22, 0.78);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+  font-family: var(--by-font-body);
+}
+.net-chat__tag { font-family: var(--by-font-display); font-size: 13px; padding: 2px 8px; border-radius: 6px; background: var(--by-good); color: var(--by-ink-on-good); }
+.net-chat__tag.is-all { background: var(--by-accent); color: var(--by-ink-on-accent); }
+.net-chat__input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--by-ink); font: 600 15px var(--by-font-body); }
+.net-chat__hint { font-size: 11px; color: var(--by-ink-dim); white-space: nowrap; }
+
+/* Network readout (Settings → "Network readout", NetReadoutOverlay.ts): a card in the HUD's top-left column, under the pilot card, scaled with it. */
+.net-ov {
+  padding: 5px 10px 6px;
+  font-family: var(--by-font-body); font-size: 12.5px; line-height: 1.3; font-weight: 700;
+  font-variant-numeric: tabular-nums; color: var(--by-ink);
+  background: linear-gradient(180deg, rgba(40, 47, 66, 0.93), rgba(22, 26, 38, 0.9));
+  border: 2px solid var(--by-edge); border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 0 rgba(0, 0, 0, 0.45), 0 6px 16px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+.net-ov__row { display: grid; grid-template-columns: 84px 1fr; gap: 6px; }
+.net-ov__k { color: var(--by-ink-dim); }
+.net-ov__row:first-child .net-ov__v { color: var(--by-good); }
+.net-ov[data-level='warn'] .net-ov__row:first-child .net-ov__v { color: var(--by-warn); }
+.net-ov[data-level='bad'] .net-ov__row:first-child .net-ov__v { color: var(--by-bad); }
+
+/* Issue #26: the battle's connection banner (net/ConnectionBannerView.ts), top centre, over the
+   HUD. While the connection is lost the battle behind it is dimmed (.net-frozen on the UI layer). */
+.ui-layer > .net-banner {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 30;
+  display: flex; align-items: center; gap: 10px; max-width: 640px;
+  padding: 8px 12px 8px 14px; pointer-events: auto;
+  font-family: var(--by-font-body); font-weight: 800; font-size: 14px; color: var(--by-ink);
+  background: linear-gradient(180deg, rgba(40, 47, 66, 0.95), rgba(22, 26, 38, 0.93));
+  border: 2px solid var(--by-edge); border-left: 5px solid var(--by-warn); border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 0 rgba(0, 0, 0, 0.45), 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+.net-banner[hidden] { display: none; }
+.net-banner[data-tone='bad'] { border-left-color: var(--by-bad); }
+.net-banner[data-tone='info'] { border-left-color: var(--by-accent); }
+.net-banner__words { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.net-banner__text { font-family: var(--by-font-display); font-weight: 400; font-size: 17px; letter-spacing: 0.4px; }
+.net-banner__detail { font-size: 12.5px; color: var(--by-ink-dim); font-variant-numeric: tabular-nums; }
+.net-banner__btn { flex: none; }
+.net-banner__spin {
+  flex: none; width: 18px; height: 18px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.18); border-top-color: var(--by-accent);
+  animation: net-banner-spin 0.9s linear infinite;
+}
+@keyframes net-banner-spin { to { transform: rotate(360deg); } }
+:root.by-calm .net-banner__spin { animation-duration: 2.4s; }
+.ui-layer.net-frozen::before { content: ''; position: absolute; inset: 0; background: rgba(8, 10, 16, 0.45); pointer-events: none; z-index: 20; }
+
+
+/* Issue #45: Reload beside "The game was updated" on the connect screen. */
+.net-reload { margin-left: 8px; padding: 4px 12px; font-size: 14px; vertical-align: middle; }

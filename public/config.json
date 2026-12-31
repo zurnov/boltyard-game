@@ -1,0 +1,1 @@
+{ "boltyard": 1, "ws": null, "note": "Static build (npm run dev / play:lan): no game server on this origin; the Online panel uses ws://<page host>:8787. The production server (server/serve.ts) answers /config.json itself." }

@@ -1,0 +1,53 @@
+/* First-time flow (issue #22): name step, Boot camp step panel, garage spotlight, mode card and
+   the lobby's controls card. Look comes from the theme classes (ui/theme/theme.css); this file
+   only lays things out. Direct children of .ui-layer are zoomed by the UI scale (garage.css). */
+
+/* .ui-layer > * has pointer-events: none (style.css); the panels with buttons take clicks */
+.ui-layer > .g-bootcamp, .ui-layer > .g-modecard { pointer-events: auto; }
+
+.g-namestep .g-modal__box { width: min(440px, calc(100% - 32px)); }
+.g-namestep__err { min-height: 1.3em; color: var(--by-bad); }
+.g-namestep__err:empty::before { content: '\00a0'; }
+
+/* Boot camp: one panel under the HUD's top-centre block */
+.g-bootcamp {
+  position: absolute; left: 50%; top: 118px; transform: translateX(-50%); z-index: 6; /* over the HUD, under the Esc menu (.g-battle-ov 7) */
+  width: min(560px, calc(100% - 32px)); display: flex; flex-direction: column; gap: 6px; padding: 10px 14px;
+}
+.g-bootcamp__head { display: flex; align-items: center; gap: 8px; }
+.g-bootcamp__step { font-family: var(--by-font-display); letter-spacing: 0.04em; color: var(--by-accent); }
+.g-bootcamp__title { font-family: var(--by-font-display); font-size: 20px; }
+.g-bootcamp__prompt { line-height: 1.35; }
+.g-bootcamp__pips { display: flex; gap: 4px; }
+.g-bootcamp__pip { flex: 1; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.16); }
+.g-bootcamp__pip.is-done { background: var(--by-good); }
+.g-bootcamp__pip.is-now { background: var(--by-accent); }
+.g-bootcamp.is-complete .g-bootcamp__title { color: var(--by-good); }
+
+/* Garage spotlight: a ring around the element to click, the rest dimmed; clicks go through */
+.g-spot { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.g-spot__ring {
+  position: absolute; border-radius: 12px; border: 3px solid var(--by-accent);
+  box-shadow: 0 0 0 9999px rgba(8, 7, 6, 0.38), 0 0 18px rgba(255, 178, 46, 0.7);
+  transition: left 0.18s var(--by-ease), top 0.18s var(--by-ease), width 0.18s var(--by-ease), height 0.18s var(--by-ease);
+  animation: g-spot-pulse 1.4s ease-in-out infinite;
+}
+.g-spot__card { position: absolute; width: 340px; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; pointer-events: auto; }
+.g-spot__foot { display: flex; align-items: center; gap: 8px; }
+@keyframes g-spot-pulse { 50% { border-color: var(--by-ink); } }
+
+/* Mode card: bottom centre, above the robot diagram; never in the way of the crosshair */
+.g-modecard {
+  position: absolute; left: 50%; bottom: 196px; transform: translateX(-50%); z-index: 6; /* over the HUD, under the Esc menu */
+  width: min(480px, calc(100% - 32px)); display: flex; flex-direction: column; gap: 6px; padding: 10px 14px;
+}
+.g-modecard ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; }
+.g-modecard__ok { align-self: flex-end; }
+
+/* Controls strip at the top of the online panel's box (OnlineFlow.setExtra): in the panel's flow,
+   so it never covers the lobby's seats or buttons */
+.net-extra { margin-bottom: 10px; }
+.g-lobbykeys { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; }
+.g-lobbykeys__head { display: flex; align-items: center; gap: 8px; }
+.g-lobbykeys .g-controls__grid { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.g-lobbykeys .g-controls__row { display: flex; align-items: center; gap: 6px; }

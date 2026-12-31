@@ -1,0 +1,28 @@
+/* Issue #65: one focus ring for every interactive element, from the theme tokens, shown when the
+   keyboard or a gamepad moves the focus (navMode.ts puts data-nav="pad" on <html> while the pad
+   is in use, so a focus the pad moved shows even after a mouse click). Component rules with
+   their own :focus-visible look (outline offsets, map cards) are more specific and keep it. */
+:focus-visible,
+:root[data-nav='pad'] :focus {
+  outline: 3px solid var(--by-accent);
+  outline-offset: 2px;
+}
+:root[data-nav='pad'] .by-input:focus,
+:root[data-nav='pad'] .by-select:focus {
+  outline: 3px solid var(--by-accent);
+  outline-offset: 1px;
+}
+
+/* How to use a focused text field, slider or drop-down with the pad (MenuNav.ts). */
+.nav-hint {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  padding: 4px 9px;
+  border: 1px solid var(--by-accent);
+  border-radius: 6px;
+  background: rgba(17, 20, 28, 0.94);
+  color: var(--by-ink);
+  font: 700 12px var(--by-font-body);
+  white-space: nowrap;
+}

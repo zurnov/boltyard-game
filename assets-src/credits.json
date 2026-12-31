@@ -1,0 +1,4 @@
+{
+  "_doc": "Licence record for every source model in assets-src/models (one entry per file id). scripts/build-assets.mjs refuses to build a model without an entry here, and tests/assets.test.ts checks the shipped manifest against it. Allowed licences: CC0-1.0 (verified on the source page) or BOLTYARD-own (made for this project). Human-readable copy: assets-src/CREDITS.md.",
+  "models": {}
+}

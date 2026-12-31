@@ -1,0 +1,26 @@
+@echo off
+rem C:\boltyard\watchdog.cmd - run every minute by the scheduled task "BoltyardWatchdog" as NT AUTHORITY\LOCAL SERVICE
+rem (deploy\windows\install-watchdog.ps1 puts this file there the first time; edit it there, not in the repository).
+rem One check of the game server (issue #52, server/watchdog.ts): /healthz and /metrics on this machine.
+rem Alert lines go to C:\boltyard\logs\watchdog.log; nothing is written while all is well.
+set WATCHDOG_URL=http://127.0.0.1:8080
+rem Optional: also check the game domain through the Cloudflare Tunnel (catches a stopped tunnel), e.g. https://game.example.com
+rem Empty = off.
+set WATCHDOG_PUBLIC_URL=
+rem Optional: also post each alert to a Discord channel. Paste the channel's webhook address
+rem (Channel settings > Integrations > Webhooks > Copy Webhook URL; it starts with https://discord.com/api/webhooks/).
+rem Empty = off (the default): no outside service is called. The address is a secret (anyone with it can post to the
+rem channel): the watchdog never logs or prints it, and the installer makes this file readable only by administrators,
+rem SYSTEM and LOCAL SERVICE. Keep the quotes: set "ALERT_WEBHOOK_URL=https://discord.com/api/webhooks/..."
+set "ALERT_WEBHOOK_URL="
+rem Limits (the defaults): failed checks in a row before "down"; checks in a row before "slow"; minutes between
+rem reminders while a problem lasts; event-loop delay p99 (ms); a room's tick p99 (ms); share of the heap limit in use.
+set WATCHDOG_DOWN_AFTER=2
+set WATCHDOG_SLOW_AFTER=3
+set WATCHDOG_REPEAT_MINUTES=60
+set WATCHDOG_LOOP_P99_MS=100
+set WATCHDOG_TICK_P99_MS=16.7
+set WATCHDOG_HEAP_SHARE=0.85
+rem node may only use the network, read the server's bundle folder, and read + write logs\ (no other files, no child processes).
+rem The per-run summary line is dropped; only a crash of the watchdog itself is kept, in logs\watchdog-errors.log.
+"C:\Program Files\nodejs\node.exe" --disable-warning=ExperimentalWarning --permission --allow-net --allow-fs-read=C:\boltyard\dist-server\* --allow-fs-read=C:\boltyard\logs\* --allow-fs-write=C:\boltyard\logs\* C:\boltyard\dist-server\watchdog.mjs >nul 2>> C:\boltyard\logs\watchdog-errors.log

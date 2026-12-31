@@ -1,0 +1,1533 @@
+{
+  "generated": "scripts/build-audio.mjs — do not edit by hand",
+  "format": "mp3",
+  "sampleRate": 32000,
+  "totalBytes": 780808,
+  "sounds": {
+    "rivet": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "rivet-0.mp3",
+          "bytes": 2672,
+          "seconds": 0.278
+        },
+        {
+          "file": "rivet-1.mp3",
+          "bytes": 2492,
+          "seconds": 0.241
+        },
+        {
+          "file": "rivet-2.mp3",
+          "bytes": 2348,
+          "seconds": 0.238
+        },
+        {
+          "file": "rivet-3.mp3",
+          "bytes": 2168,
+          "seconds": 0.238
+        }
+      ]
+    },
+    "stitch": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "stitch-0.mp3",
+          "bytes": 2204,
+          "seconds": 0.198
+        },
+        {
+          "file": "stitch-1.mp3",
+          "bytes": 2420,
+          "seconds": 0.188
+        },
+        {
+          "file": "stitch-2.mp3",
+          "bytes": 2060,
+          "seconds": 0.178
+        },
+        {
+          "file": "stitch-3.mp3",
+          "bytes": 1844,
+          "seconds": 0.178
+        }
+      ]
+    },
+    "hammer": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "hammer-0.mp3",
+          "bytes": 2636,
+          "seconds": 0.318
+        },
+        {
+          "file": "hammer-1.mp3",
+          "bytes": 2240,
+          "seconds": 0.318
+        },
+        {
+          "file": "hammer-2.mp3",
+          "bytes": 2600,
+          "seconds": 0.318
+        },
+        {
+          "file": "hammer-3.mp3",
+          "bytes": 2312,
+          "seconds": 0.318
+        }
+      ]
+    },
+    "churn": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "churn-0.mp3",
+          "bytes": 2024,
+          "seconds": 0.158
+        },
+        {
+          "file": "churn-1.mp3",
+          "bytes": 1700,
+          "seconds": 0.158
+        },
+        {
+          "file": "churn-2.mp3",
+          "bytes": 1952,
+          "seconds": 0.158
+        },
+        {
+          "file": "churn-3.mp3",
+          "bytes": 1700,
+          "seconds": 0.158
+        }
+      ]
+    },
+    "dartline": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "dartline-0.mp3",
+          "bytes": 2996,
+          "seconds": 0.438
+        },
+        {
+          "file": "dartline-1.mp3",
+          "bytes": 3032,
+          "seconds": 0.438
+        },
+        {
+          "file": "dartline-2.mp3",
+          "bytes": 3032,
+          "seconds": 0.438
+        },
+        {
+          "file": "dartline-3.mp3",
+          "bytes": 3032,
+          "seconds": 0.438
+        }
+      ]
+    },
+    "piercer": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "piercer-0.mp3",
+          "bytes": 3068,
+          "seconds": 0.518
+        },
+        {
+          "file": "piercer-1.mp3",
+          "bytes": 3284,
+          "seconds": 0.518
+        },
+        {
+          "file": "piercer-2.mp3",
+          "bytes": 3212,
+          "seconds": 0.518
+        },
+        {
+          "file": "piercer-3.mp3",
+          "bytes": 3140,
+          "seconds": 0.518
+        }
+      ]
+    },
+    "longshot": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "longshot-0.mp3",
+          "bytes": 5264,
+          "seconds": 0.918
+        },
+        {
+          "file": "longshot-1.mp3",
+          "bytes": 5552,
+          "seconds": 0.918
+        },
+        {
+          "file": "longshot-2.mp3",
+          "bytes": 5264,
+          "seconds": 0.918
+        },
+        {
+          "file": "longshot-3.mp3",
+          "bytes": 5372,
+          "seconds": 0.918
+        }
+      ]
+    },
+    "slugger": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "slugger-0.mp3",
+          "bytes": 4148,
+          "seconds": 0.718
+        },
+        {
+          "file": "slugger-1.mp3",
+          "bytes": 4544,
+          "seconds": 0.718
+        },
+        {
+          "file": "slugger-2.mp3",
+          "bytes": 4004,
+          "seconds": 0.718
+        }
+      ]
+    },
+    "needle": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "needle-0.mp3",
+          "bytes": 2024,
+          "seconds": 0.152
+        },
+        {
+          "file": "needle-1.mp3",
+          "bytes": 2312,
+          "seconds": 0.168
+        },
+        {
+          "file": "needle-2.mp3",
+          "bytes": 2600,
+          "seconds": 0.219
+        }
+      ]
+    },
+    "skipper": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "skipper-0.mp3",
+          "bytes": 2852,
+          "seconds": 0.318
+        },
+        {
+          "file": "skipper-1.mp3",
+          "bytes": 2708,
+          "seconds": 0.285
+        },
+        {
+          "file": "skipper-2.mp3",
+          "bytes": 2780,
+          "seconds": 0.278
+        }
+      ]
+    },
+    "pepper": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "pepper-0.mp3",
+          "bytes": 3176,
+          "seconds": 0.418
+        },
+        {
+          "file": "pepper-1.mp3",
+          "bytes": 3104,
+          "seconds": 0.418
+        },
+        {
+          "file": "pepper-2.mp3",
+          "bytes": 2996,
+          "seconds": 0.418
+        }
+      ]
+    },
+    "slag": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "slag-0.mp3",
+          "bytes": 3644,
+          "seconds": 0.618
+        },
+        {
+          "file": "slag-1.mp3",
+          "bytes": 3788,
+          "seconds": 0.618
+        },
+        {
+          "file": "slag-2.mp3",
+          "bytes": 4580,
+          "seconds": 0.618
+        }
+      ]
+    },
+    "fizz": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "fizz-0.mp3",
+          "bytes": 3500,
+          "seconds": 0.368
+        },
+        {
+          "file": "fizz-1.mp3",
+          "bytes": 3248,
+          "seconds": 0.368
+        },
+        {
+          "file": "fizz-2.mp3",
+          "bytes": 3464,
+          "seconds": 0.368
+        }
+      ]
+    },
+    "volley": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "volley-0.mp3",
+          "bytes": 3212,
+          "seconds": 0.568
+        },
+        {
+          "file": "volley-1.mp3",
+          "bytes": 4688,
+          "seconds": 0.518
+        },
+        {
+          "file": "volley-2.mp3",
+          "bytes": 4256,
+          "seconds": 0.518
+        },
+        {
+          "file": "volley-3.mp3",
+          "bytes": 3176,
+          "seconds": 0.518
+        }
+      ]
+    },
+    "haymaker": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "haymaker-0.mp3",
+          "bytes": 6992,
+          "seconds": 1.118
+        },
+        {
+          "file": "haymaker-1.mp3",
+          "bytes": 6452,
+          "seconds": 1.018
+        },
+        {
+          "file": "haymaker-2.mp3",
+          "bytes": 7208,
+          "seconds": 0.918
+        }
+      ]
+    },
+    "thumper": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "thumper-0.mp3",
+          "bytes": 5300,
+          "seconds": 0.618
+        },
+        {
+          "file": "thumper-1.mp3",
+          "bytes": 5120,
+          "seconds": 0.618
+        },
+        {
+          "file": "thumper-2.mp3",
+          "bytes": 3464,
+          "seconds": 0.618
+        }
+      ]
+    },
+    "scatterpack": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "scatterpack-0.mp3",
+          "bytes": 5372,
+          "seconds": 0.818
+        },
+        {
+          "file": "scatterpack-1.mp3",
+          "bytes": 5012,
+          "seconds": 0.818
+        },
+        {
+          "file": "scatterpack-2.mp3",
+          "bytes": 6416,
+          "seconds": 0.818
+        }
+      ]
+    },
+    "zapper": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "zapper-0.mp3",
+          "bytes": 2420,
+          "seconds": 0.254
+        },
+        {
+          "file": "zapper-1.mp3",
+          "bytes": 2672,
+          "seconds": 0.258
+        },
+        {
+          "file": "zapper-2.mp3",
+          "bytes": 2888,
+          "seconds": 0.298
+        },
+        {
+          "file": "zapper-3.mp3",
+          "bytes": 2636,
+          "seconds": 0.298
+        },
+        {
+          "file": "zapper-4.mp3",
+          "bytes": 2600,
+          "seconds": 0.318
+        }
+      ]
+    },
+    "sparkler": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "sparkler-0.mp3",
+          "bytes": 2816,
+          "seconds": 0.253
+        },
+        {
+          "file": "sparkler-1.mp3",
+          "bytes": 3104,
+          "seconds": 0.254
+        },
+        {
+          "file": "sparkler-2.mp3",
+          "bytes": 2888,
+          "seconds": 0.268
+        },
+        {
+          "file": "sparkler-3.mp3",
+          "bytes": 2744,
+          "seconds": 0.268
+        },
+        {
+          "file": "sparkler-4.mp3",
+          "bytes": 2924,
+          "seconds": 0.268
+        }
+      ]
+    },
+    "lancet": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "lancet-0.mp3",
+          "bytes": 3860,
+          "seconds": 0.468
+        },
+        {
+          "file": "lancet-1.mp3",
+          "bytes": 3788,
+          "seconds": 0.468
+        },
+        {
+          "file": "lancet-2.mp3",
+          "bytes": 3824,
+          "seconds": 0.468
+        },
+        {
+          "file": "lancet-3.mp3",
+          "bytes": 4076,
+          "seconds": 0.468
+        },
+        {
+          "file": "lancet-4.mp3",
+          "bytes": 4004,
+          "seconds": 0.468
+        }
+      ]
+    },
+    "arc": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "arc-0.mp3",
+          "bytes": 4328,
+          "seconds": 0.518
+        },
+        {
+          "file": "arc-1.mp3",
+          "bytes": 4004,
+          "seconds": 0.518
+        },
+        {
+          "file": "arc-2.mp3",
+          "bytes": 4004,
+          "seconds": 0.518
+        }
+      ]
+    },
+    "arcJump": {
+      "category": "impact",
+      "loop": false,
+      "files": [
+        {
+          "file": "arcJump-0.mp3",
+          "bytes": 2600,
+          "seconds": 0.268
+        },
+        {
+          "file": "arcJump-1.mp3",
+          "bytes": 2924,
+          "seconds": 0.318
+        },
+        {
+          "file": "arcJump-2.mp3",
+          "bytes": 2924,
+          "seconds": 0.318
+        }
+      ]
+    },
+    "spritz": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "spritz-0.mp3",
+          "bytes": 3464,
+          "seconds": 0.368
+        },
+        {
+          "file": "spritz-1.mp3",
+          "bytes": 3392,
+          "seconds": 0.368
+        },
+        {
+          "file": "spritz-2.mp3",
+          "bytes": 2996,
+          "seconds": 0.364
+        }
+      ]
+    },
+    "pal": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "pal-0.mp3",
+          "bytes": 2420,
+          "seconds": 0.218
+        },
+        {
+          "file": "pal-1.mp3",
+          "bytes": 2384,
+          "seconds": 0.207
+        },
+        {
+          "file": "pal-2.mp3",
+          "bytes": 2132,
+          "seconds": 0.209
+        }
+      ]
+    },
+    "flameStart": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "flameStart-0.mp3",
+          "bytes": 3356,
+          "seconds": 0.468
+        }
+      ]
+    },
+    "flameLoop": {
+      "category": "weaponLoop",
+      "loop": true,
+      "files": [
+        {
+          "file": "flameLoop-0.mp3",
+          "bytes": 19376,
+          "seconds": 2.4
+        }
+      ]
+    },
+    "beamOn": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "beamOn-0.mp3",
+          "bytes": 3896,
+          "seconds": 0.618
+        },
+        {
+          "file": "beamOn-1.mp3",
+          "bytes": 3932,
+          "seconds": 0.618
+        }
+      ]
+    },
+    "beamLoop": {
+      "category": "weaponLoop",
+      "loop": true,
+      "files": [
+        {
+          "file": "beamLoop-0.mp3",
+          "bytes": 17684,
+          "seconds": 2.4
+        }
+      ]
+    },
+    "beamOff": {
+      "category": "weapon",
+      "loop": false,
+      "files": [
+        {
+          "file": "beamOff-0.mp3",
+          "bytes": 3356,
+          "seconds": 0.372
+        },
+        {
+          "file": "beamOff-1.mp3",
+          "bytes": 3536,
+          "seconds": 0.416
+        }
+      ]
+    },
+    "whirr": {
+      "category": "weaponLoop",
+      "loop": true,
+      "files": [
+        {
+          "file": "whirr-0.mp3",
+          "bytes": 15272,
+          "seconds": 2
+        }
+      ]
+    },
+    "hitMetal": {
+      "category": "impact",
+      "loop": false,
+      "files": [
+        {
+          "file": "hitMetal-0.mp3",
+          "bytes": 2096,
+          "seconds": 0.318
+        },
+        {
+          "file": "hitMetal-1.mp3",
+          "bytes": 2384,
+          "seconds": 0.368
+        },
+        {
+          "file": "hitMetal-2.mp3",
+          "bytes": 1952,
+          "seconds": 0.268
+        },
+        {
+          "file": "hitMetal-3.mp3",
+          "bytes": 2384,
+          "seconds": 0.368
+        },
+        {
+          "file": "hitMetal-4.mp3",
+          "bytes": 1808,
+          "seconds": 0.238
+        }
+      ]
+    },
+    "hitMe": {
+      "category": "impact",
+      "loop": false,
+      "files": [
+        {
+          "file": "hitMe-0.mp3",
+          "bytes": 2636,
+          "seconds": 0.318
+        },
+        {
+          "file": "hitMe-1.mp3",
+          "bytes": 2348,
+          "seconds": 0.253
+        },
+        {
+          "file": "hitMe-2.mp3",
+          "bytes": 2348,
+          "seconds": 0.268
+        },
+        {
+          "file": "hitMe-3.mp3",
+          "bytes": 3392,
+          "seconds": 0.368
+        }
+      ]
+    },
+    "hitTick": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "hitTick-0.mp3",
+          "bytes": 1232,
+          "seconds": 0.049
+        },
+        {
+          "file": "hitTick-1.mp3",
+          "bytes": 1268,
+          "seconds": 0.038
+        },
+        {
+          "file": "hitTick-2.mp3",
+          "bytes": 1376,
+          "seconds": 0.058
+        }
+      ]
+    },
+    "hitWorld": {
+      "category": "impact",
+      "loop": false,
+      "files": [
+        {
+          "file": "hitWorld-0.mp3",
+          "bytes": 2888,
+          "seconds": 0.318
+        },
+        {
+          "file": "hitWorld-1.mp3",
+          "bytes": 2240,
+          "seconds": 0.218
+        },
+        {
+          "file": "hitWorld-2.mp3",
+          "bytes": 2456,
+          "seconds": 0.288
+        },
+        {
+          "file": "hitWorld-3.mp3",
+          "bytes": 2240,
+          "seconds": 0.218
+        },
+        {
+          "file": "hitWorld-4.mp3",
+          "bytes": 2708,
+          "seconds": 0.268
+        }
+      ]
+    },
+    "ricochet": {
+      "category": "impact",
+      "loop": false,
+      "files": [
+        {
+          "file": "ricochet-0.mp3",
+          "bytes": 2744,
+          "seconds": 0.27
+        },
+        {
+          "file": "ricochet-1.mp3",
+          "bytes": 2924,
+          "seconds": 0.318
+        },
+        {
+          "file": "ricochet-2.mp3",
+          "bytes": 1700,
+          "seconds": 0.2
+        }
+      ]
+    },
+    "explosion": {
+      "category": "explosion",
+      "loop": false,
+      "files": [
+        {
+          "file": "explosion-0.mp3",
+          "bytes": 5624,
+          "seconds": 0.768
+        },
+        {
+          "file": "explosion-1.mp3",
+          "bytes": 7748,
+          "seconds": 1.018
+        },
+        {
+          "file": "explosion-2.mp3",
+          "bytes": 10088,
+          "seconds": 1.018
+        },
+        {
+          "file": "explosion-3.mp3",
+          "bytes": 6704,
+          "seconds": 1.018
+        },
+        {
+          "file": "explosion-4.mp3",
+          "bytes": 13760,
+          "seconds": 1.118
+        }
+      ]
+    },
+    "explosionSmall": {
+      "category": "explosion",
+      "loop": false,
+      "files": [
+        {
+          "file": "explosionSmall-0.mp3",
+          "bytes": 4580,
+          "seconds": 0.618
+        },
+        {
+          "file": "explosionSmall-1.mp3",
+          "bytes": 4184,
+          "seconds": 0.566
+        },
+        {
+          "file": "explosionSmall-2.mp3",
+          "bytes": 3968,
+          "seconds": 0.518
+        }
+      ]
+    },
+    "explosionBig": {
+      "category": "explosion",
+      "loop": false,
+      "files": [
+        {
+          "file": "explosionBig-0.mp3",
+          "bytes": 8504,
+          "seconds": 1.218
+        },
+        {
+          "file": "explosionBig-1.mp3",
+          "bytes": 5912,
+          "seconds": 1.289
+        },
+        {
+          "file": "explosionBig-2.mp3",
+          "bytes": 3464,
+          "seconds": 0.668
+        },
+        {
+          "file": "explosionBig-3.mp3",
+          "bytes": 5552,
+          "seconds": 0.918
+        }
+      ]
+    },
+    "slugHit": {
+      "category": "impact",
+      "loop": false,
+      "files": [
+        {
+          "file": "slugHit-0.mp3",
+          "bytes": 6308,
+          "seconds": 0.818
+        },
+        {
+          "file": "slugHit-1.mp3",
+          "bytes": 3680,
+          "seconds": 0.488
+        },
+        {
+          "file": "slugHit-2.mp3",
+          "bytes": 5552,
+          "seconds": 0.718
+        }
+      ]
+    },
+    "clusterPop": {
+      "category": "explosion",
+      "loop": false,
+      "files": [
+        {
+          "file": "clusterPop-0.mp3",
+          "bytes": 5264,
+          "seconds": 0.718
+        },
+        {
+          "file": "clusterPop-1.mp3",
+          "bytes": 4868,
+          "seconds": 0.718
+        }
+      ]
+    },
+    "bomblet": {
+      "category": "impact",
+      "loop": false,
+      "files": [
+        {
+          "file": "bomblet-0.mp3",
+          "bytes": 3464,
+          "seconds": 0.468
+        },
+        {
+          "file": "bomblet-1.mp3",
+          "bytes": 3644,
+          "seconds": 0.468
+        },
+        {
+          "file": "bomblet-2.mp3",
+          "bytes": 3608,
+          "seconds": 0.468
+        }
+      ]
+    },
+    "moduleBreak": {
+      "category": "impact",
+      "loop": false,
+      "files": [
+        {
+          "file": "moduleBreak-0.mp3",
+          "bytes": 7244,
+          "seconds": 0.818
+        },
+        {
+          "file": "moduleBreak-1.mp3",
+          "bytes": 4652,
+          "seconds": 0.618
+        },
+        {
+          "file": "moduleBreak-2.mp3",
+          "bytes": 3248,
+          "seconds": 0.468
+        },
+        {
+          "file": "moduleBreak-3.mp3",
+          "bytes": 3680,
+          "seconds": 0.518
+        }
+      ]
+    },
+    "propBreak": {
+      "category": "impact",
+      "loop": false,
+      "files": [
+        {
+          "file": "propBreak-0.mp3",
+          "bytes": 7028,
+          "seconds": 0.918
+        },
+        {
+          "file": "propBreak-1.mp3",
+          "bytes": 3212,
+          "seconds": 0.418
+        },
+        {
+          "file": "propBreak-2.mp3",
+          "bytes": 4400,
+          "seconds": 0.618
+        }
+      ]
+    },
+    "engineWheels": {
+      "category": "movement",
+      "loop": true,
+      "files": [
+        {
+          "file": "engineWheels-0.mp3",
+          "bytes": 4724,
+          "seconds": 0.84
+        }
+      ]
+    },
+    "engineTracks": {
+      "category": "movement",
+      "loop": true,
+      "files": [
+        {
+          "file": "engineTracks-0.mp3",
+          "bytes": 4472,
+          "seconds": 0.84
+        }
+      ]
+    },
+    "engineHover": {
+      "category": "movement",
+      "loop": true,
+      "files": [
+        {
+          "file": "engineHover-0.mp3",
+          "bytes": 15776,
+          "seconds": 3
+        }
+      ]
+    },
+    "roll": {
+      "category": "movement",
+      "loop": true,
+      "files": [
+        {
+          "file": "roll-0.mp3",
+          "bytes": 6956,
+          "seconds": 1
+        }
+      ]
+    },
+    "step": {
+      "category": "step",
+      "loop": false,
+      "files": [
+        {
+          "file": "step-0.mp3",
+          "bytes": 2960,
+          "seconds": 0.468
+        },
+        {
+          "file": "step-1.mp3",
+          "bytes": 2924,
+          "seconds": 0.468
+        },
+        {
+          "file": "step-2.mp3",
+          "bytes": 2996,
+          "seconds": 0.468
+        },
+        {
+          "file": "step-3.mp3",
+          "bytes": 2204,
+          "seconds": 0.238
+        },
+        {
+          "file": "step-4.mp3",
+          "bytes": 2456,
+          "seconds": 0.258
+        },
+        {
+          "file": "step-5.mp3",
+          "bytes": 2096,
+          "seconds": 0.218
+        }
+      ]
+    },
+    "devMine": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "devMine-0.mp3",
+          "bytes": 1772,
+          "seconds": 0.138
+        },
+        {
+          "file": "devMine-1.mp3",
+          "bytes": 1988,
+          "seconds": 0.158
+        },
+        {
+          "file": "devMine-2.mp3",
+          "bytes": 3356,
+          "seconds": 0.318
+        }
+      ]
+    },
+    "mineArm": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "mineArm-0.mp3",
+          "bytes": 2168,
+          "seconds": 0.17
+        }
+      ]
+    },
+    "drain": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "drain-0.mp3",
+          "bytes": 5912,
+          "seconds": 0.818
+        }
+      ]
+    },
+    "tar": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "tar-0.mp3",
+          "bytes": 6560,
+          "seconds": 0.515
+        },
+        {
+          "file": "tar-1.mp3",
+          "bytes": 6164,
+          "seconds": 0.618
+        }
+      ]
+    },
+    "devDeploy": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "devDeploy-0.mp3",
+          "bytes": 3860,
+          "seconds": 0.478
+        },
+        {
+          "file": "devDeploy-1.mp3",
+          "bytes": 4544,
+          "seconds": 0.618
+        },
+        {
+          "file": "devDeploy-2.mp3",
+          "bytes": 4724,
+          "seconds": 0.618
+        }
+      ]
+    },
+    "turretOn": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "turretOn-0.mp3",
+          "bytes": 2420,
+          "seconds": 0.388
+        },
+        {
+          "file": "turretOn-1.mp3",
+          "bytes": 2420,
+          "seconds": 0.318
+        }
+      ]
+    },
+    "devWall": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "devWall-0.mp3",
+          "bytes": 3968,
+          "seconds": 0.718
+        },
+        {
+          "file": "devWall-1.mp3",
+          "bytes": 4040,
+          "seconds": 0.718
+        }
+      ]
+    },
+    "devPing": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "devPing-0.mp3",
+          "bytes": 4256,
+          "seconds": 0.763
+        }
+      ]
+    },
+    "devVeil": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "devVeil-0.mp3",
+          "bytes": 2492,
+          "seconds": 0.349
+        },
+        {
+          "file": "devVeil-1.mp3",
+          "bytes": 2348,
+          "seconds": 0.288
+        }
+      ]
+    },
+    "veilEnd": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "veilEnd-0.mp3",
+          "bytes": 2780,
+          "seconds": 0.27
+        }
+      ]
+    },
+    "callout": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "callout-0.mp3",
+          "bytes": 1664,
+          "seconds": 0.118
+        },
+        {
+          "file": "callout-1.mp3",
+          "bytes": 1844,
+          "seconds": 0.158
+        }
+      ]
+    },
+    "pickEnergy": {
+      "category": "pickup",
+      "loop": false,
+      "files": [
+        {
+          "file": "pickEnergy-0.mp3",
+          "bytes": 5768,
+          "seconds": 0.892
+        },
+        {
+          "file": "pickEnergy-1.mp3",
+          "bytes": 3032,
+          "seconds": 0.296
+        }
+      ]
+    },
+    "pickRepair": {
+      "category": "pickup",
+      "loop": false,
+      "files": [
+        {
+          "file": "pickRepair-0.mp3",
+          "bytes": 4472,
+          "seconds": 0.918
+        }
+      ]
+    },
+    "pickAmmo": {
+      "category": "pickup",
+      "loop": false,
+      "files": [
+        {
+          "file": "pickAmmo-0.mp3",
+          "bytes": 3212,
+          "seconds": 0.334
+        }
+      ]
+    },
+    "pickSpeed": {
+      "category": "pickup",
+      "loop": false,
+      "files": [
+        {
+          "file": "pickSpeed-0.mp3",
+          "bytes": 3788,
+          "seconds": 0.406
+        },
+        {
+          "file": "pickSpeed-1.mp3",
+          "bytes": 3500,
+          "seconds": 0.418
+        }
+      ]
+    },
+    "pickupSpawn": {
+      "category": "pickup",
+      "loop": false,
+      "files": [
+        {
+          "file": "pickupSpawn-0.mp3",
+          "bytes": 4328,
+          "seconds": 0.418
+        }
+      ]
+    },
+    "jumpPad": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "jumpPad-0.mp3",
+          "bytes": 6884,
+          "seconds": 0.718
+        },
+        {
+          "file": "jumpPad-1.mp3",
+          "bytes": 6128,
+          "seconds": 0.818
+        }
+      ]
+    },
+    "elevator": {
+      "category": "device",
+      "loop": false,
+      "files": [
+        {
+          "file": "elevator-0.mp3",
+          "bytes": 6056,
+          "seconds": 0.818
+        }
+      ]
+    },
+    "countBeep": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "countBeep-0.mp3",
+          "bytes": 2024,
+          "seconds": 0.165
+        }
+      ]
+    },
+    "countGo": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "countGo-0.mp3",
+          "bytes": 2096,
+          "seconds": 0.308
+        }
+      ]
+    },
+    "victory": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "victory-0.mp3",
+          "bytes": 6452,
+          "seconds": 1.106
+        }
+      ]
+    },
+    "defeat": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "defeat-0.mp3",
+          "bytes": 6848,
+          "seconds": 1.218
+        }
+      ]
+    },
+    "draw": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "draw-0.mp3",
+          "bytes": 4868,
+          "seconds": 0.813
+        }
+      ]
+    },
+    "objGood": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "objGood-0.mp3",
+          "bytes": 2996,
+          "seconds": 0.508
+        }
+      ]
+    },
+    "objBad": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "objBad-0.mp3",
+          "bytes": 1376,
+          "seconds": 0.135
+        }
+      ]
+    },
+    "objNeutral": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "objNeutral-0.mp3",
+          "bytes": 2888,
+          "seconds": 0.509
+        }
+      ]
+    },
+    "killConfirm": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "killConfirm-0.mp3",
+          "bytes": 2420,
+          "seconds": 0.34
+        }
+      ]
+    },
+    "outOfAmmo": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "outOfAmmo-0.mp3",
+          "bytes": 1520,
+          "seconds": 0.073
+        }
+      ]
+    },
+    "toggleOn": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "toggleOn-0.mp3",
+          "bytes": 1772,
+          "seconds": 0.137
+        }
+      ]
+    },
+    "toggleOff": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "toggleOff-0.mp3",
+          "bytes": 1772,
+          "seconds": 0.135
+        }
+      ]
+    },
+    "warnTone": {
+      "category": "alert",
+      "loop": false,
+      "files": [
+        {
+          "file": "warnTone-0.mp3",
+          "bytes": 1088,
+          "seconds": 0.035
+        }
+      ]
+    },
+    "uiClick": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "uiClick-0.mp3",
+          "bytes": 1088,
+          "seconds": 0.03
+        },
+        {
+          "file": "uiClick-1.mp3",
+          "bytes": 1088,
+          "seconds": 0.025
+        }
+      ]
+    },
+    "uiHover": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "uiHover-0.mp3",
+          "bytes": 1520,
+          "seconds": 0.087
+        },
+        {
+          "file": "uiHover-1.mp3",
+          "bytes": 1520,
+          "seconds": 0.092
+        }
+      ]
+    },
+    "uiConfirm": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "uiConfirm-0.mp3",
+          "bytes": 3104,
+          "seconds": 0.518
+        }
+      ]
+    },
+    "uiError": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "uiError-0.mp3",
+          "bytes": 1952,
+          "seconds": 0.122
+        }
+      ]
+    },
+    "purchase": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "purchase-0.mp3",
+          "bytes": 3392,
+          "seconds": 0.368
+        },
+        {
+          "file": "purchase-1.mp3",
+          "bytes": 4220,
+          "seconds": 0.468
+        }
+      ]
+    },
+    "upgrade": {
+      "category": "ui",
+      "loop": false,
+      "files": [
+        {
+          "file": "upgrade-0.mp3",
+          "bytes": 2744,
+          "seconds": 0.32
+        }
+      ]
+    }
+  }
+}

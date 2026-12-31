@@ -1,0 +1,17 @@
+# Only what the image build needs goes into the build context.
+.git
+.claude
+.impeccable
+node_modules
+dist
+dist-server
+stable
+shots
+browser-check
+research
+tests
+*.log
+.DS_Store
+Dockerfile
+.dockerignore
+data

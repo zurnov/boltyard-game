@@ -1,0 +1,70 @@
+/* The garage's party strip (issue #120): in the bottom bar between the robot platforms and the
+   side buttons; its panel opens beside it, to the left, over the stage floor (clear of the hub's
+   robot card). Party chat
+   is tagged in violet, a colour lobby chat (team red / blue, system lines) never uses. */
+.party-strip { --party: var(--by-party); position: relative; flex: none; align-self: flex-end; padding-bottom: 6px; pointer-events: auto; font-family: var(--by-font-body); }
+.party-strip__toggle { position: relative; }
+.party-strip__toggle.is-open { border-color: var(--party); }
+.party-strip__unread {
+  position: absolute; top: -7px; right: -7px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px;
+  font: 900 11px/18px var(--by-font-body); text-align: center; color: var(--by-ink-on-party); background: var(--party);
+}
+.party-strip__panel {
+  position: absolute; right: calc(100% + 8px); bottom: 6px; z-index: 6;
+  display: flex; flex-direction: column; gap: 6px; width: 262px; padding: 8px 9px 9px; border-radius: 12px;
+  background: rgba(10, 12, 20, 0.86); border: 1px solid rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.party-strip__head { display: flex; align-items: center; gap: 6px; }
+.party-strip__title { flex: 1; font-size: 13px; font-weight: 900; color: var(--party); text-transform: uppercase; letter-spacing: 0.6px; }
+.party-strip__code { font-size: 11px; }
+.party-code { color: var(--by-ink); letter-spacing: 2px; font-weight: 900; }
+.party-strip__menu { display: flex; gap: 6px; flex-wrap: wrap; }
+.party-strip__members { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.party-member { display: flex; align-items: center; gap: 5px; min-height: 24px; padding: 1px 4px; border-radius: 7px; font-size: 13px; font-weight: 800; color: var(--by-ink); }
+.party-member.is-you { background: rgba(196, 155, 255, 0.12); }
+.party-member__crown { flex: none; width: 14px; color: var(--by-accent); text-align: center; }
+.party-member__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.party-member__ok { flex: none; color: var(--by-good); font-size: 12px; }
+.party-member__you { flex: none; font-size: 11px; }
+/* Issue #122: a member whose connection went (kept 5 minutes), and this page reconnecting. */
+.party-member.is-away .party-member__name { opacity: 0.55; }
+.party-member__away { flex: none; font-size: 11px; font-style: italic; }
+.party-strip__status { font-size: 11px; font-weight: 800; color: var(--by-warn); }
+/* Issue #121: ready to queue (tick) or where the member is (dot and a word). */
+.party-member__ready { flex: none; width: 12px; text-align: center; color: var(--by-warn); font-size: 12px; }
+.party-member__ready.is-ready { color: var(--by-good); }
+.party-member__state { flex: none; font-size: 11px; }
+.party-strip__ready { flex: none; margin-left: auto; }
+.party-strip__wait { font-size: 12px; margin: 4px 0; }
+.party-member__acts { margin-left: auto; display: flex; gap: 2px; flex: none; }
+.party-act {
+  width: 22px; height: 22px; padding: 0; border-radius: 6px; cursor: pointer; font-size: 12px; line-height: 1;
+  color: var(--by-ink-dim); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(0, 0, 0, 0.4);
+}
+.party-act:hover { color: var(--by-ink); background: rgba(255, 255, 255, 0.14); }
+.party-act:focus-visible, .party-strip button:focus-visible { outline: 2px solid var(--by-accent); outline-offset: 1px; }
+.party-strip__log { max-height: 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; font-size: 12px; line-height: 1.3; color: var(--by-ink); }
+.party-strip__log:empty { display: none; }
+.party-line { overflow-wrap: anywhere; }
+.party-line--sys { color: var(--by-ink-dim); font-style: italic; }
+.party-tag {
+  display: inline-block; font: 900 9px var(--by-font-body); text-transform: uppercase; letter-spacing: 0.8px; font-style: normal;
+  padding: 1px 4px; border-radius: 4px; color: var(--by-ink-on-party); background: var(--party); vertical-align: 1px;
+}
+.party-line__from { color: var(--party); }
+.party-strip__input { width: 100%; box-sizing: border-box; font-size: 12px; padding: 4px 7px; }
+.party-strip[hidden] { display: none; }
+/* Issue #125: party invite toasts (bottom-right over the garage, results and a battle) and the
+   friend rows' Join / Ask to join / Invite, in the party violet. */
+.inv-toasts { position: fixed; right: 16px; bottom: 96px; z-index: 40; display: flex; flex-direction: column; gap: 8px; width: min(300px, calc(100vw - 32px)); pointer-events: none; font-family: var(--by-font-body); }
+.inv-toast {
+  --party: var(--by-party); pointer-events: auto; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--party);
+  background: rgba(10, 12, 20, 0.92); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5); color: var(--by-ink);
+}
+.inv-toast__text { font-size: 13px; font-weight: 800; line-height: 1.3; }
+.inv-toast__row { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+.inv-toast__time { margin-right: auto; font-size: 11px; }
+.inv-toast.is-over, .inv-toast.is-waiting { border-color: rgba(255, 255, 255, 0.18); }
+.inv-toast.is-over .inv-toast__text { opacity: 0.75; }
+.g-res__partyup { margin-left: 6px; padding: 0 6px; min-height: 20px; font-size: 11px; border-color: var(--by-party); }

@@ -1,0 +1,54 @@
+# The gate (issue #42): typecheck, unit tests, client + server build and a headless bot-match
+# smoke test on every push to any branch and every pull request. The job `gate` is the only
+# required status check on `main` (ruleset). No secrets, no deploys.
+name: CI
+
+on:
+  push:
+    branches: ['**'] # branches only: a tag push (release.yml) does not run the gate
+  # A PR is checked once more when opened or reopened, on its merge result with the base.
+  # Later pushes to its branch are already covered by `push` (same commit, same `gate`
+  # check), so `synchronize` is left out to avoid running every commit twice.
+  pull_request:
+    types: [opened, reopened]
+
+# A new push to the same branch cancels the run it supersedes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash # bash -eo pipefail
+
+jobs:
+  gate:
+    name: gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Build client
+        run: npm run build
+      - name: Build server bundle
+        run: npm run build:server
+      # `npm run sim -- --quiet 1 2` (every battle mode on every rotation map, seeds 1 and 2),
+      # one process per map so it uses all the runner's cores: fails if a match throws or does
+      # not end. The longer runs and the fairness table are in nightly.yml.
+      - name: Sim smoke (bot matches, all maps)
+        run: npm run sim:parallel -- --quiet 1 2
+      # check:deploy is not here: it builds the Docker image and plays matches in headless
+      # Chrome (well over 3 minutes), so it runs in browser.yml.

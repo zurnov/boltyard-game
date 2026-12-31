@@ -1,0 +1,46 @@
+/* Map thumbnails (ui/maps/mapThumbs.ts): the picture, a lobby pool's fanned stack and the large
+   preview card. Module classes (mt-), looks from the shared theme tokens (ui/theme/theme.css);
+   the swatches in the preview's key repeat the plan's own marker colours (thumbPlan.ts).
+   Sizes in 1280x720 design px. */
+
+.mt-thumb {
+  display: block; max-width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain;
+  border-radius: 6px; background: var(--by-edge) repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.035) 0 6px, transparent 6px 12px);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.mt-thumb--small { border-radius: 5px; }
+
+/* One picture, or up to three fanned back to front (the first map on top). */
+.mt-stack { position: relative; display: inline-grid; flex: none; }
+.mt-stack > .mt-thumb { grid-area: 1 / 1; width: 100%; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.35); }
+.mt-stack.is-pool { padding: 0 8px 6px 0; }
+.mt-stack.is-pool > .mt-thumb:nth-last-of-type(2) { transform: translate(4px, 3px); }
+.mt-stack.is-pool > .mt-thumb:nth-last-of-type(3) { transform: translate(8px, 6px); }
+.mt-stack.is-pool > .mt-thumb:last-of-type { position: relative; z-index: 1; }
+.mt-stack__more {
+  position: absolute; z-index: 2; right: 0; bottom: 0; padding: 0 5px; border-radius: 6px;
+  font: 900 10.5px/16px var(--by-font-body); color: var(--by-edge); background: var(--by-accent); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* The large preview: beside the card it describes, never taking the pointer. */
+.mt-preview {
+  position: absolute; z-index: 60; width: 444px; padding: 12px 12px 10px; pointer-events: none;
+  color: var(--by-ink); font-family: var(--by-font-body); border-radius: var(--by-radius);
+  border: 2px solid var(--by-edge);
+  background: var(--by-grain), linear-gradient(180deg, color-mix(in srgb, var(--by-panel) 85%, #fff 15%), var(--by-panel) 40px, color-mix(in srgb, var(--by-panel) 88%, #000));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), var(--by-shadow);
+  animation: by-fade 0.12s ease-out;
+}
+.mt-preview .mt-thumb { width: 420px; border-radius: 8px; }
+.mt-preview__name { margin-top: 9px; font-family: var(--by-font-display); font-size: 22px; line-height: 1.05; text-transform: uppercase; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
+.mt-preview__meta { margin-top: 3px; font-size: 13.5px; font-weight: 800; color: var(--by-accent); }
+.mt-preview__key { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 7px; font-size: 11.5px; font-weight: 700; color: var(--by-ink-dim); }
+.mt-preview__k { display: inline-flex; align-items: center; gap: 5px; }
+.mt-preview__k::before { content: ''; width: 10px; height: 10px; border-radius: 50%; flex: none; box-sizing: border-box; }
+.mt-preview__k--red::before { background: color-mix(in srgb, var(--by-team-red) 35%, transparent); border: 2px solid var(--by-team-red); }
+.mt-preview__k--blue::before { background: color-mix(in srgb, var(--by-team-blue) 35%, transparent); border: 2px solid var(--by-team-blue); }
+.mt-preview__k--lift::before { border-radius: 2px; background: #f2cc3a; border: 1px solid var(--by-edge); }
+.mt-preview__k--pad::before { background: #f2a81d; border: 1px solid var(--by-edge); }
+.mt-preview__k--battery::before { border-radius: 2px; width: 9px; height: 9px; background: linear-gradient(90deg, var(--by-team-red) 50%, var(--by-team-blue) 50%); border: 1px solid var(--by-edge); }
+.mt-preview__k--bomb::before { background: var(--by-edge); border: 2px solid var(--by-ink-dim); }
+.mt-preview__k--high::before { width: 22px; border-radius: 3px; background: linear-gradient(90deg, #4a4f57, #b4b9bf, #e8eaed); }

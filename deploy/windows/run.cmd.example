@@ -1,0 +1,39 @@
+@echo off
+rem C:\boltyard\run.cmd - started at boot by the scheduled task "Boltyard" as NT AUTHORITY\LOCAL SERVICE.
+set NODE_ENV=production
+set PORT=8080
+rem HTTPS/WSS only (issue #41): this machine only; friends come in through the Cloudflare Tunnel
+set HOST=127.0.0.1
+set ALLOWED_ORIGINS=https://game.example.com
+set TRUST_PROXY=1
+set JOIN_CODE=change-me
+rem capacity (issue #54): new rooms open only while room ticks would take at most MAX_ROOM_CPU % of the
+rem server thread (about 5 bot-filled rooms on this host); MAX_ROOMS is the ceiling; 60 players at once
+set MAX_ROOMS=8
+set MAX_ROOM_CPU=50
+set MAX_CLIENTS=60
+rem pilot accounts: data\boltyard.db (SQLite) and a snapshot per day in data\backups (LOCAL SERVICE needs modify rights here; copy data\backups off the machine)
+set DATA_DIR=C:\boltyard\data
+rem privacy notice (/privacy, /terms): who runs the server and a dedicated contact address for it.
+rem Fill these in; until then the pages say "not configured". BACKUP_DAYS: days the snapshots in data\backups are kept (default 14, 0 = none).
+set OPERATOR_NAME=
+set OPERATOR_CONTACT=
+set BACKUP_DAYS=14
+rem issue #82, both off while unset: weekly play nights (owner: advertise once there are about six regulars), and lobby alerts
+rem to a Discord-compatible webhook (https only; the address holds a token and is never logged). Remove "rem " to turn one on.
+rem set PLAY_NIGHTS=Fri 20:00-23:00 Europe/Sofia
+rem set LOBBY_WEBHOOK_URL=https://discord.com/api/webhooks/...
+rem the server writes logs\server.log itself, rotated daily: 14 days / 50 MB kept (logs\server-<day>.log)
+set LOG_DIR=C:\boltyard\logs
+set LOG_DAYS=14
+set LOG_MB=50
+rem console.log only catches what the server cannot log itself (a crash); one previous file is kept
+for %%F in (C:\boltyard\logs\console.log) do if exist %%F if %%~zF GTR 5000000 move /Y %%F C:\boltyard\logs\console.old.log >nul
+rem issue #53: each match runs in a worker thread of its own (one Rapier instance each, memory freed when the match ends); MAX_ROOM_CPU is then a
+rem share of each of ROOM_WORKERS cores (default: the logical cores but one, 15 on this 16-thread PC; 0 = every match on the main thread). Needs --allow-worker below.
+rem deploy\windows\enable-room-workers.ps1 makes these two changes to an existing run.cmd.
+set ROOM_WORKERS=15
+rem node may only use the network, read its own two folders, read + write data\ and logs\ (no other writes, no child processes, no native add-ons;
+rem the account database uses the built-in node:sqlite, which needs no extra flag). --allow-worker: room worker threads, which keep every
+rem other limit; --disable-warning=PERM0006 silences Node's notice that the flag exists
+"C:\Program Files\nodejs\node.exe" --max-old-space-size=320 --disable-warning=ExperimentalWarning --disable-warning=PERM0006 --permission --allow-worker --allow-net --allow-fs-read=C:\boltyard\dist\* --allow-fs-read=C:\boltyard\dist-server\* --allow-fs-read=C:\boltyard\data\* --allow-fs-write=C:\boltyard\data\* --allow-fs-read=C:\boltyard\logs\* --allow-fs-write=C:\boltyard\logs\* C:\boltyard\dist-server\serve.mjs >> C:\boltyard\logs\console.log 2>&1

@@ -1,0 +1,18 @@
+/* Prompt glyphs (issue #64, ui/promptView.ts). A key prompt is the wrapper's own key cap
+   (.by-kbd / .hud-key); a pad prompt drops the cap and shows the drawn glyph instead. */
+.pr-pad {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+  gap: 2px;
+  display: inline-flex !important;
+  align-items: center;
+}
+.pr-glyph { height: 1.55em; width: auto; display: inline-block; vertical-align: middle; flex: none; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6)); }
+.pr-glyph text { font-family: var(--by-font-display); }
+.hud-key.pr-pad .pr-glyph { height: 20px; }
+/* a prompt inside running text */
+.pr-inline { margin: 0 2px; vertical-align: baseline; }
+.pr-inline.by-kbd { height: 1.35em; min-width: 1.35em; font-size: 0.85em; }

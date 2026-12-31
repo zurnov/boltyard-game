@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BOLTYARD sound audition</title>
+    <link rel="icon" href="data:," />
+    <!-- Dev-only audition page (src/client/audio/bench.ts): every sound and variant, movement with a speed slider, music levels, a scripted battle through the real mix. -->
+    <style>
+      :root { color-scheme: dark; }
+      body { font: 14px/1.4 system-ui, sans-serif; background: #1d1f22; color: #e8e8e8; margin: 0; padding: 16px 20px 60px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      h2 { font-size: 16px; margin: 26px 0 8px; border-bottom: 1px solid #3a3d42; padding-bottom: 4px; }
+      h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #9aa3ad; margin: 18px 0 6px; }
+      p { margin: 4px 0; color: #b9c0c7; max-width: 70em; }
+      button, select { font: inherit; background: #33373d; color: #f0f0f0; border: 1px solid #4a4f57; border-radius: 6px; padding: 3px 9px; cursor: pointer; }
+      button:hover { background: #3f444b; }
+      button.big { padding: 8px 16px; font-weight: 600; background: #2f5d8a; border-color: #3b74ab; }
+      .rnd { background: #2f4f3a; border-color: #3d6b4c; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 4px 18px; }
+      .row { display: flex; gap: 4px; align-items: center; }
+      .name { width: 120px; font-family: ui-monospace, monospace; font-size: 13px; }
+      .name i { color: #8fb3d9; font-size: 11px; }
+      label { margin-right: 14px; }
+      #status { color: #d9c38f; }
+      pre { font-size: 12px; color: #b9c0c7; }
+    </style>
+  </head>
+  <body>
+    <h1>BOLTYARD sound audition</h1>
+    <p id="status">Click anywhere to start audio.</p>
+    <p>Volumes start at the game's defaults (master 0.8, effects 0.8, music 0.6). Everything plays through the game's own mixer (Sfx.ts): limiter, voice cap, distance and priority rules.</p>
+
+    <h2>Scripted battle</h2>
+    <p>20 seconds through the real mix: you drive a wheeled Dasher with a Rivet and a Lancet, an ally on tracks with a Churn, a four-legged strider at 20 m with a Hammerdrill, a hover robot with a Volley and a Furnace, and a far tank with a Longshot, a Sunbeam and a Thumper. Hits, a module off, a kill, a pick-up, a jump pad and the end of the round.</p>
+    <button id="battle" class="big">Play the 20-second battle</button>
+
+    <h2>Movement</h2>
+    <p>Pick a chassis, press Drive and move the speed slider. Silent at rest; legs are footfalls per stride.</p>
+    <select id="frame"></select>
+    <label><input id="speed" type="range" min="0" max="12" step="0.1" value="0" /> <span id="speedOut">0 m/s</span></label>
+    <label><input id="grounded" type="checkbox" checked /> on the ground</label>
+    <button id="drive">Drive</button>
+
+    <h2>Levels and music</h2>
+    <label>master <input id="master" type="range" min="0" max="1" step="0.05" value="0.8" /></label>
+    <label>effects <input id="sfx" type="range" min="0" max="1" step="0.05" value="0.8" /></label>
+    <label>music <input id="musicVol" type="range" min="0" max="1" step="0.05" value="0.6" /></label>
+    <label>music track <select id="music"><option value="off">off</option><option value="garage">garage</option><option value="battle">battle</option></select></label>
+
+    <h2>Every sound</h2>
+    <p>"play" picks a variant as the game does (never the same twice in a row, small pitch and level changes for shots and impacts); the numbers play one variant exactly.</p>
+    <div id="sounds">loading…</div>
+
+    <h2>Decode report</h2>
+    <button id="decode">Decode every file</button>
+    <pre id="report"></pre>
+    <script type="module" src="./bench.ts"></script>
+  </body>
+</html>

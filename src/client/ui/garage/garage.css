@@ -1,0 +1,596 @@
+/* Garage / results / battle-overlay LAYOUT ONLY (grid, flex, sizes, positions).
+   Every colour, font, border and shadow comes from ui/theme/theme.css (.by-* classes,
+   --by-* variables). Text state colours below only reference theme variables. */
+
+/* ---------- UI scale (ui/scale.ts): every DOM screen on the UI layer except the battle HUD
+   (which scales its zones itself and positions markers in window px) is zoomed as a whole.
+   Inside a zoomed container vw/vh are zoomed too: size with %, not viewport units. */
+.ui-layer > :not(.hud) { zoom: var(--by-ui-scale, 1); }
+
+.g-root { display: flex; flex-direction: column; padding: 10px 14px 10px; gap: 8px; z-index: 5; }
+.g-root > header, .g-root > nav, .g-root > footer { pointer-events: auto; }
+.g-root > main { pointer-events: none; flex: 1; min-height: 0; position: relative; }
+
+/* Issue #45: "Update available · Reload", centred under PLAY (lower when Rejoin battle hangs there); never blocks the garage.
+   Centred with margins, not a transform: .by-btn uses transform for its hover and press. */
+.g-update { position: absolute; top: 100px; left: 0; right: 0; margin: 0 auto; width: max-content; z-index: 6; pointer-events: auto; font-size: 14px; padding: 6px 12px; white-space: nowrap; }
+.g-root:has(.g-rejoin) .g-update { top: 142px; }
+.g-update[hidden] { display: none; }
+/* Issue #45: the What's new dialog body (the latest CHANGELOG.md section). */
+.g-whatsnew { max-height: 360px; overflow-y: auto; text-align: left; }
+.g-whatsnew h4 { margin: 10px 0 4px; }
+.g-whatsnew ul { margin: 4px 0; padding-left: 20px; }
+.g-whatsnew p { margin: 6px 0; }
+
+/* ---------- top bar */
+.g-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; min-height: 64px; }
+.g-top__tabs { justify-self: end; }
+.g-top__battle { display: flex; justify-content: center; position: relative; }
+/* Issue #26: Rejoin battle hangs under PLAY (counting down), so the top bar's columns keep their widths. */
+.g-rejoin { position: absolute; top: calc(100% + 4px); left: 50%; transform: translateX(-50%); z-index: 2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.g-battle { min-width: 220px; }
+.g-top__wallet { display: flex; align-items: center; gap: 8px; justify-self: end; }
+.g-top__pilot { display: flex; align-items: center; gap: 6px; }
+.g-top__title { font-size: 0.8em; white-space: nowrap; max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
+.g-top__xp { width: 70px; }
+.g-comps { display: flex; gap: 3px; }
+.g-comp { padding: 3px 7px; gap: 3px; font-size: 12px; }
+.g-comp__glyph { opacity: 0.8; }
+.g-credits { font-size: 17px; padding: 6px 12px; }
+
+/* ---------- robot sub-tabs */
+.g-sub { display: flex; align-items: center; gap: 16px; justify-content: center; min-height: 36px; }
+.g-sub__flow { white-space: nowrap; font-weight: 700; }
+/* Sub-tab bar sits on a backing panel so it stays readable over the garage sign (layout only). */
+.g-sub__bar { display: flex; align-items: center; gap: 12px; padding: 4px 8px; border-radius: 10px; }
+
+/* ---------- main area + screens */
+.g-screen { position: absolute; inset: 0; display: flex; gap: 12px; pointer-events: none; }
+.g-screen > section { pointer-events: auto; }
+.g-left { width: 340px; flex: none; display: flex; flex-direction: column; min-height: 0; max-height: 100%; }
+.g-left--narrow { width: 300px; align-self: flex-start; }
+.g-right { width: 300px; flex: none; margin-left: auto; display: flex; flex-direction: column; gap: 8px; min-height: 0; max-height: 100%; overflow: auto; align-self: flex-start; }
+.g-right--wide { width: 420px; }
+.g-center { margin: 0 auto; width: min(860px, 100%); align-self: flex-start; max-height: 100%; overflow: auto; }
+
+.g-toggle { margin-bottom: 8px; }
+.g-filters { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.g-filters .by-btn { min-height: 28px; padding: 5px 9px; font-size: 13px; }
+.g-hint { margin-bottom: 8px; line-height: 1.35; }
+.g-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 94px; gap: 8px; overflow-y: auto; overflow-x: hidden; padding: 4px 4px 8px 2px; min-height: 0; flex: 1; align-content: start; }
+.g-grow { flex: 1; }
+.g-good { color: var(--by-good); }
+.g-bad { color: var(--by-bad); }
+
+/* ---------- tiles */
+.g-tile { width: 100%; padding: 0; font: inherit; text-align: center; }
+.g-grid > .g-tile { height: 100%; aspect-ratio: auto; }
+.g-tile__img { position: absolute; inset: 0 0 14px 0; height: auto; width: 100%; }
+.g-tile__sub { position: absolute; top: 4px; right: 6px; font-size: 10px; max-width: 70%; text-align: right; line-height: 1.1; }
+.g-tile__count { position: absolute; top: 4px; left: 4px; padding: 1px 6px; font-size: 11px; }
+.g-tile__badge { left: auto; right: 4px; top: 22px; }
+.g-tile__label { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.g-empty { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 4px; }
+
+/* ---------- build: assembly strip */
+.g-assembly { position: absolute; left: 352px; right: 312px; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.g-steps { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin: -4px 0 4px; }
+.g-step.is-done { color: var(--by-good); }
+.g-step__sep { opacity: 0.6; }
+.g-slots { display: flex; flex-wrap: nowrap; justify-content: center; gap: 6px; width: 100%; }
+/* Tiles are 78 px but shrink (to 56 px) when a four-arm body needs nine slots. */
+.g-slot { position: relative; flex: 0 1 78px; min-width: 56px; }
+.g-slot__tile { width: 100%; }
+.g-slot__plus { position: absolute; inset: 0 0 14px 0; display: grid; place-items: center; font-size: 22px; opacity: 0.6; }
+.g-slot__label { position: absolute; top: 3px; left: 0; right: 0; text-align: center; font-size: 10px; line-height: 1; opacity: 0.75; z-index: 1; white-space: nowrap; }
+/* An <img> does not stretch to its insets: give the icon an explicit box between the slot label
+   (top) and the name (bottom), or it renders at its natural size and is cropped. */
+.g-slot .g-tile__img { top: 11px; left: 5px; width: calc(100% - 10px); height: calc(100% - 28px); object-fit: contain; padding: 0; }
+.g-slot .by-tile__name { font-size: 10px; padding: 6px 3px 3px; }
+.g-slot__x { position: absolute; top: -6px; right: -6px; min-height: 20px; width: 20px; height: 20px; padding: 0; font-size: 10px; z-index: 2; }
+.g-name { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: inherit; display: flex; align-items: baseline; gap: 6px; }
+.g-stats { display: flex; flex-direction: column; gap: 6px; }
+.g-statrow .by-bar { margin-top: 4px; }
+.g-right__foot { margin-top: 4px; }
+.g-missing { line-height: 1.4; }
+
+/* ---------- workbench (recipe bench): parts list | 3D bench + recipe strip | result / saved */
+.g-wb .g-wb__list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+.g-wb__step { display: flex; align-items: center; gap: 8px; font-family: var(--by-font-display); font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--by-accent); }
+.g-wb__step .by-sub { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 12px; }
+.g-wb__step.is-dim { color: var(--by-ink-dim); }
+.g-wb__n { flex: none; }
+.g-wb__step.is-dim .g-wb__n { opacity: 0.5; }
+.g-wb__grid { flex: none; overflow: visible; max-height: none; padding: 2px; }
+/* Insets that can't go in right now (no housing, none left, sockets full, wrong class): dimmed, click says why. */
+.g-wb .g-tile[data-why]:not([data-why=""]) { opacity: 0.5; }
+.g-wb__nofit summary { cursor: pointer; list-style: none; padding: 2px; }
+.g-wb__nofit summary::-webkit-details-marker { display: none; }
+.g-wb__nofit summary::before { content: "▸ "; }
+.g-wb__nofit[open] summary::before { content: "▾ "; }
+.g-wb__why { margin: 2px 2px 6px; line-height: 1.3; }
+.g-bench { position: absolute; left: 352px; right: 384px; bottom: 0; display: flex; justify-content: center; pointer-events: none; }
+.g-recipe { display: flex; align-items: center; gap: 8px; padding: 10px 14px; pointer-events: auto; max-width: 100%; }
+.g-sock { width: 78px; height: 78px; flex: none; aspect-ratio: auto; }
+.g-sock.is-ghost { opacity: 0.55; }
+.g-sock__x { position: absolute; top: 3px; right: 5px; font-size: 11px; opacity: 0.7; }
+.g-recipe__op { opacity: 0.7; flex: none; }
+.g-recipe__out { min-width: 120px; max-width: 220px; line-height: 1.05; }
+.g-recipe__out.is-preview { opacity: 0.6; }
+.g-wb__side { width: 372px; align-self: stretch; overflow: hidden; }
+.g-wb__pane { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 9px; }
+.g-wb__pane .g-wb__hero { flex: 4 4 200px; max-height: 240px; }
+/* Shrink factor 1 (not the store's 0.2): below 1 the body would only take part of the overflow. */
+.g-wb__pane .g-insp__body { flex: 0 1 auto; }
+.g-wb__hero.is-preview .by-tile__img { opacity: 0.65; }
+.g-wb__name { line-height: 1.05; }
+.g-wb__quick { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+.g-wb__quick > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-wb__quick > .by-sub { font-size: 11px; }
+.g-wb__saved { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.g-srow { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; align-items: center; padding: 4px 8px 4px 4px; }
+.g-srow img { width: 52px; height: 52px; object-fit: contain; }
+.g-srow__text { min-width: 0; display: flex; flex-direction: column; }
+.g-srow__text b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- upgrade */
+.g-up__head { display: flex; align-items: center; gap: 12px; }
+.g-up__img { width: 72px; height: 72px; object-fit: contain; }
+.g-track { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; margin: 4px 0; }
+.g-lvl { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 6px; background: var(--by-panel-2); opacity: 0.55; }
+.g-lvl.is-done { background: var(--by-accent); opacity: 1; }
+.g-lvl.is-next { opacity: 1; outline: 2px solid var(--by-accent); }
+.g-lvl.is-done .by-num { color: var(--by-bg); }
+.g-lvl__lock { position: absolute; bottom: -5px; right: -4px; font-size: 9px; }
+.g-lvl .by-num { font-size: 13px; }
+.g-up__stats { display: flex; flex-direction: column; gap: 4px; }
+.g-up__cost { display: flex; flex-direction: column; gap: 4px; }
+.g-up__btn { width: 100%; }
+
+/* ---------- paint */
+.g-paintrow { width: 100%; font: inherit; color: inherit; border: 0; cursor: pointer; text-align: left; }
+.g-palette { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 10px; }
+.g-swatch { aspect-ratio: 1; border-radius: 7px; border: 2px solid var(--by-edge); cursor: pointer; padding: 0; }
+.g-swatch.is-selected { outline: 3px solid var(--by-accent); outline-offset: 1px; }
+.g-swatch--sm { width: 18px; height: 18px; flex: none; }
+.g-swatch.is-locked { cursor: not-allowed; opacity: 0.45; display: grid; place-items: center; }
+.g-swatch__lock { font-size: 0.75em; filter: grayscale(1); }
+.g-paint__actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.g-paint .by-list { margin-bottom: 12px; min-height: 0; flex: 0 1 auto; overflow-y: auto; }
+
+/* ---------- store "Showroom": card grid + side panel (StoreScreen.ts) */
+.g-store__main { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; max-height: 100%; align-self: stretch; }
+.g-store__head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.g-store__head .by-panel__title { flex: 1; margin-bottom: 0; }
+.g-store__opts { align-items: center; }
+.g-store__sort { display: flex; align-items: center; gap: 6px; }
+.g-store__sort select { min-width: 110px; }
+.g-sgrid { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 6px 6px 2px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; align-content: start; }
+.g-scard { aspect-ratio: auto; overflow: visible; display: flex; flex-direction: column; gap: 3px; padding: 6px 10px 9px; text-align: left; font: inherit; }
+.g-scard__mastery { position: absolute; top: 5px; right: 5px; height: 18px; padding: 0 5px; display: grid; place-items: center; border-radius: 6px; font-family: var(--by-font-display); font-size: 11px; background: rgba(0, 0, 0, 0.55); color: var(--by-ink-dim); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15); }
+.g-scard__mastery.is-mastered { color: var(--by-accent); box-shadow: inset 0 0 0 1px rgba(255, 178, 46, 0.6); }
+.g-scard__art { display: block; height: 96px; margin: 0 -4px; }
+.g-scard__art .by-tile__img { padding: 0; }
+/* Locked parts stay visible (you are shopping for them); the lock chip says why. */
+.g-scard.is-dim .by-tile__img { opacity: 0.5; }
+.g-scard__name { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-family: var(--by-font-display); font-size: 17px; letter-spacing: 0.3px; }
+.g-scard__name b { font-weight: 400; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-scard__stat { min-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-scard__stat b { color: var(--by-ink); font-variant-numeric: tabular-nums; }
+.g-scard__foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+.g-scard__price { min-height: 22px; padding: 2px 9px 2px 5px; font-size: 14px; }
+.g-scard__price.is-short { color: var(--by-bad); }
+
+.g-insp { width: 380px; flex: none; display: flex; flex-direction: column; gap: 9px; min-height: 0; max-height: 100%; align-self: stretch; }
+/* The hero grows into spare height and gives it up first when the screen is short. */
+.g-insp__hero { position: relative; flex: 4 4 230px; min-height: 130px; max-height: 300px; overflow: hidden; }
+.g-insp__hero .by-tile__img { position: absolute; inset: 0; margin: auto; max-width: 280px; }
+.g-insp__cat { position: absolute; top: 8px; left: 8px; z-index: 1; }
+.g-insp__lvl { position: absolute; top: 8px; right: 8px; z-index: 1; }
+.g-insp__name { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.g-insp__name .by-title { line-height: 1; }
+.g-insp__desc { line-height: 1.35; margin-top: -4px; }
+.g-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.g-chip { min-height: 22px; padding: 2px 8px; font-size: 12.5px; }
+.g-chip--energy { color: var(--by-energy); }
+.g-insp__body { flex: 0 0.2 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+.g-ibars { display: flex; flex-direction: column; gap: 9px; }
+.g-ibar { display: grid; grid-template-columns: 90px 1fr 54px 54px; align-items: center; gap: 8px; }
+.g-ibar__bar { position: relative; }
+.g-ibar__tick { position: absolute; top: -1px; bottom: -1px; width: 2px; margin-left: -1px; background: var(--by-ink); opacity: 0.85; }
+.g-ibar__v { text-align: right; font-variant-numeric: tabular-nums; }
+.g-ibar__d { text-align: right; font-size: 12px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.g-insp .is-good { color: var(--by-good); }
+.g-insp .is-bad { color: var(--by-bad); }
+.g-insp__cmp { line-height: 1.3; }
+.g-insp__foot { display: flex; flex-direction: column; gap: 6px; flex: none; margin-top: auto; }
+.g-insp__buy { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.g-insp__locked { justify-content: center; min-height: 50px; font-size: 16px; }
+.g-insp__note { display: flex; justify-content: space-between; gap: 8px; }
+/* Ultrawide: full-width list screens stop growing (design px, centred) instead of stretching. */
+.g-store, .g-stats-screen { max-width: 2000px; margin-inline: auto; }
+
+/* ---------- stats */
+.g-statgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.g-statcard { display: flex; flex-direction: column; gap: 2px; }
+/* Issue #39: recent online matches under the stat cards. */
+.g-matches__title { margin-top: 14px; }
+.g-matches__row { display: grid; grid-template-columns: 1.1fr 2fr 0.6fr 0.8fr 1.6fr 1.6fr; gap: 8px; align-items: center; }
+
+/* ---------- hub */
+.g-hub__links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.g-warn .by-row { flex-wrap: wrap; }
+.g-howto { margin: 0 0 8px 18px; padding: 0; display: flex; flex-direction: column; gap: 6px; line-height: 1.35; }
+.g-welcome .by-btn { align-self: flex-start; margin-top: 8px; }
+.g-welcome .g-dismiss { margin: 0 0 0 auto; min-height: 24px; width: 26px; height: 26px; padding: 0; order: 3; }
+
+/* ---------- bottom: robot slots + side buttons */
+.g-bottom { display: flex; align-items: flex-end; gap: 12px; }
+.g-slots-bar { display: flex; gap: 8px; flex: 1; min-width: 0; overflow-x: auto; padding: 4px 2px 6px; }
+.g-slotcard { position: relative; display: grid; grid-template-columns: 52px 1fr; grid-template-rows: auto auto; align-items: center; gap: 2px 8px; width: 196px; flex: none; padding: 8px 10px; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+.g-slotcard.is-selected { outline: 3px solid var(--by-accent); outline-offset: -1px; }
+.g-slotcard__num { position: absolute; top: 4px; left: 8px; font-size: 13px; opacity: 0.8; z-index: 1; }
+.g-slotcard__img { grid-row: 1 / 3; width: 52px; height: 52px; object-fit: contain; }
+.g-slotcard__info { display: flex; flex-direction: column; gap: 3px; min-width: 0; align-items: flex-start; }
+.g-slotcard__info b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.g-slotcard__status { display: flex; gap: 4px; align-items: center; }
+.g-slotcard--empty { width: 150px; grid-template-columns: 1fr; padding-left: 26px; }
+.g-slotcard--buy { width: 130px; }
+.g-slotcard__status { flex-wrap: wrap; }
+.g-side { display: flex; gap: 8px; flex: none; padding-bottom: 6px; }
+/* Many platforms (4+) and a narrow bar: side buttons go icon-only (tooltips keep the names). */
+.g-bottom { container-type: inline-size; }
+@container (max-width: 1660px) {
+  .g-bottom--crowded .g-side__label { display: none; }
+  .g-bottom--crowded .g-side .by-btn { min-width: 46px; padding-inline: 12px; }
+}
+
+/* ---------- tooltip + modal + toast extras */
+.g-tip { max-width: 300px; }
+.g-tip__head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.g-tip__desc { margin: 4px 0 6px; }
+.g-tip__stats { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+.g-modal__body { line-height: 1.4; max-width: 460px; }
+.g-input { width: 100%; margin-top: 10px; }
+.g-toast { bottom: auto; top: 76px; left: auto; right: 14px; transform: none; max-width: 460px; }
+
+/* ---------- Play panel (ui/play/PlayPanel.ts): four tiles, Quick match the big one */
+.g-play__box { width: 720px; max-width: 100%; }
+/* Issue #82: who is on and the next play night, over the tiles. */
+.g-play__live { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: -2px 0 8px; font-size: 13.5px; font-weight: 700; }
+.g-play__tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
+.g-play__tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px 16px 16px; min-height: 120px;
+  font: inherit; color: inherit; text-align: left; cursor: pointer; border: 1px solid var(--by-edge);
+}
+.g-play__tile:hover:not([disabled]) { background: var(--by-panel-2); }
+.g-play__tile:focus-visible { outline: 3px solid var(--by-accent); outline-offset: 2px; }
+.g-play__tile.is-default { border-color: var(--by-accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--by-accent) 45%, transparent); }
+.g-play__tile[disabled] { cursor: not-allowed; opacity: 0.6; }
+.g-play__tile--quick { grid-column: 1 / -1; min-height: 132px; background: radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--by-accent) 24%, transparent), transparent 70%), var(--by-panel); }
+.g-play__icon { font-size: 26px; line-height: 1; }
+.g-play__name { font-family: var(--by-font-display); font-size: 22px; letter-spacing: 0.5px; text-transform: uppercase; }
+.g-play__tile--quick .g-play__name { font-size: 30px; }
+.g-play__reason { font-size: 12.5px; font-weight: 800; color: var(--by-warn); }
+@media (max-width: 760px) {
+  .g-play__tiles { grid-template-columns: 1fr; }
+}
+
+/* ---------- settings + custom battle */
+.g-set { width: 520px; }
+.g-set__row { display: grid; grid-template-columns: 1fr 180px 56px; align-items: center; gap: 12px; padding: 5px 0; }
+.g-set__row.by-toggle { display: flex; }
+.g-set__row select { grid-column: 2 / 4; }
+.g-set__val { text-align: right; }
+.g-set__note { margin: -3px 0 3px; font-size: 12px; text-align: right; color: var(--by-ink-dim); }
+.g-set__note[hidden], .g-set__row[hidden] { display: none; }
+/* issue #67: the sensitivity number field (in the value column) and the DPI field of the cm-per-360° readout */
+.g-set__num { width: 56px; box-sizing: border-box; padding: 3px 4px; text-align: right; }
+.g-set__num--dpi { width: 70px; margin: 0 2px; }
+.g-set__group { margin: 10px 0 2px; text-transform: uppercase; letter-spacing: 1px; }
+/* Issue #70: Graphics → Advanced (per-setting overrides) */
+.g-set__adv { margin: 0 0 4px; }
+.g-set__adv > summary { cursor: pointer; padding: 5px 0; width: max-content; }
+.g-set__adv > summary:focus-visible { outline: 2px solid var(--by-accent); outline-offset: 2px; }
+.g-set__adv > .g-set__row { padding-left: 14px; }
+.g-set__row--end { display: flex; justify-content: flex-end; }
+.g-set__mark { color: var(--by-accent); }
+/* issue #76: brightness calibration picture: a logo barely lighter than near-black, brightened like the 3D image */
+.g-set__calib-row { padding-top: 0; }
+.g-set__calib-row > .by-sub { font-size: 12px; text-align: right; }
+.g-set__calib { grid-column: 2 / 4; display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 4px; background: rgb(6, 6, 8); }
+.g-set__calib > span { color: rgb(15, 15, 19); font-weight: 800; letter-spacing: 4px; font-size: 15px; }
+/* Custom battle: the box never grows past the window; the map grid scrolls inside it so the
+   options and Start stay in view at 1280x720. */
+.g-custom__box { width: 860px; max-width: 100%; display: flex; flex-direction: column; }
+.g-custom__cols { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); grid-template-rows: minmax(0, 1fr); gap: 16px; flex: 1 1 auto; min-height: 0; }
+.g-custom__col { display: flex; flex-direction: column; min-height: 0; }
+.g-custom__maps { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 8px; padding: 2px 6px 2px 2px; }
+.g-mapcard { display: flex; padding: 6px 6px 7px; gap: 1px; border-radius: 9px; border: 1px solid rgba(0, 0, 0, 0.3); background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.14)); }
+.g-mapcard:hover { background: rgba(255, 255, 255, 0.09); }
+.g-mapcard.is-selected { border-color: var(--by-accent); background: color-mix(in srgb, var(--by-accent) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--by-accent) 45%, transparent); }
+.g-mapcard:focus-visible { outline: 3px solid var(--by-accent); outline-offset: 1px; }
+.g-mapcard .mt-thumb { width: 100%; margin-bottom: 5px; }
+.g-mapcard__name { max-width: 100%; font-size: 13.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-mapcard__meta { max-width: 100%; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Practice vs bots: the "Random" map card, a picture-sized "?" where the map plan would be */
+.g-mapcard__dice { width: 100%; aspect-ratio: 3 / 2; margin-bottom: 5px; display: grid; place-items: center; border-radius: 6px; background: var(--by-panel-2); font: 40px var(--by-font-display); color: var(--by-accent); }
+.g-choice { width: 100%; flex-direction: column; align-items: flex-start; gap: 2px; font: inherit; color: inherit; border: 0; cursor: pointer; text-align: left; }
+.g-custom__opts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+
+/* ---------- results */
+.g-results { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 16px; z-index: 6; }
+.g-res__top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 14px; width: min(1400px, 100%); }
+.g-res__top > .g-res__head { grid-column: 2; }
+.g-res__missions { justify-self: start; width: 330px; display: flex; flex-direction: column; gap: 6px; }
+.g-res__mline { display: flex; flex-direction: column; gap: 3px; }
+.g-res__mline.is-dim { opacity: 0.6; }
+.g-res__mtext { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 800; }
+.g-res__crate { justify-self: end; width: 230px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.g-res__cratebody { min-height: 72px; display: grid; place-items: center; }
+.g-res__cratebtn { width: 100%; }
+.g-res__head { text-align: center; padding: 10px 28px 12px; }
+.g-res__body { display: grid; grid-template-columns: 1fr 320px 1fr; gap: 14px; width: min(1400px, 100%); margin-top: auto; align-items: end; }
+.g-res__team { min-width: 0; }
+.g-res__row { display: grid; grid-template-columns: 1fr 36px 44px 40px 64px; gap: 6px; align-items: center; }
+.g-res__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-res__bot { padding: 0 5px; font-size: 9px; letter-spacing: 0.5px; opacity: 0.8; } /* a bot in an online battle (#24) */
+.g-res__name .pad-mark { display: inline-flex; vertical-align: -0.1em; color: var(--by-ink-dim); } /* flown with a controller (#68) */
+.g-res__me { display: flex; flex-direction: column; gap: 5px; }
+.g-res__rewards { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; margin-top: 6px; }
+.g-res__reward { display: flex; flex-direction: column; gap: 3px; }
+.g-res__reward--wide { grid-column: 1 / -1; }
+.g-res__levelup { justify-content: center; margin-top: 4px; }
+.g-res__levelup { max-width: 100%; }
+.g-res__levelup-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-res__unlocks { font-weight: 400; opacity: 0.85; }
+/* Results buttons (issue #20): one row, the main choice wider; who is back shows under the title. */
+.g-res__choices { display: flex; gap: 6px; margin-top: 8px; }
+.g-res__choice { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; }
+.g-res__choice.by-btn--primary { flex-grow: 2; }
+.g-res__line { margin-top: 6px; font-size: 13px; color: var(--by-accent); }
+.g-res__line[hidden] { display: none; }
+.g-res__title--win { color: var(--by-accent); }
+.g-res__title--loss { color: var(--by-ink-dim); }
+
+/* ---------- battle overlay */
+.g-battle-ov { z-index: 7; }
+.g-spec { position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 8px 12px; white-space: nowrap; }
+.g-pause__box { width: 420px; display: flex; flex-direction: column; gap: 10px; }
+.g-pause__btns { display: flex; flex-direction: column; gap: 8px; margin: 6px 0; }
+/* online Esc menu (#21): warning line, room code + Copy invite, the scoreboard below */
+.g-pause__box--board { width: 860px; max-width: 100%; max-height: 100%; overflow-y: auto; } /* 5v5 with Obj, Ping and Mute / Report (#24, #38) at 1280×720 */
+.g-pause__line--warn { color: var(--by-bad); font-size: 13px; }
+.g-pause__invite { display: flex; align-items: center; gap: 8px; }
+.g-pause__room { gap: 8px; }
+.g-pause__room-k { font-size: 11px; color: var(--by-ink-dim); text-transform: uppercase; letter-spacing: 1px; }
+.g-pause__room b { font-weight: 400; color: var(--by-accent); letter-spacing: 2px; font-size: 17px; }
+.g-pause__copymsg:empty { display: none; }
+/* Send feedback (issue #46): over the Esc menu or the results */
+.g-feedback .by-modal__box { width: 460px; max-width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.g-feedback__text { width: 100%; box-sizing: border-box; min-height: 110px; resize: vertical; font-weight: 600; line-height: 1.35; }
+.g-feedback__count { align-self: flex-end; font-size: 12px; margin-top: -6px; }
+.g-feedback__perf { font-size: 14px; }
+.g-feedback__perf:has(input:disabled) { opacity: 0.6; cursor: default; }
+.g-feedback__status:empty { display: none; }
+.g-res__feedback { align-self: flex-start; }
+.g-res__feedback[hidden] { display: none; }
+/* the HUD's .board (hud.css) placed in the menu instead of over the screen */
+.g-pause .g-pause__board { position: static; transform: none; width: auto; display: block; padding: 0; margin-top: 4px; pointer-events: auto; }
+
+/* first-battle controls card */
+.g-controls { position: absolute; left: 50%; top: 110px; transform: translateX(-50%); width: 560px; display: flex; flex-direction: column; gap: 8px; }
+.g-controls__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+.g-controls__row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 8px; }
+.g-controls__ok { align-self: flex-end; }
+
+/* ---------- small screens (1280×720) */
+@media (max-height: 760px) {
+  .g-root { padding: 8px 10px; gap: 6px; }
+  .g-left { width: 316px; }
+  .g-grid { grid-auto-rows: 86px; }
+  .g-right { width: 280px; }
+  .g-right--wide { width: 390px; }
+  .g-insp { width: 340px; }
+  .g-insp__hero { min-height: 110px; }
+  .g-sgrid { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); }
+  .g-scard__art { height: 82px; }
+  .g-assembly { left: 326px; right: 290px; }
+  .g-bench { left: 326px; right: 352px; }
+  .g-wb__side { width: 340px; }
+  .g-slot { flex-basis: 68px; }
+  .g-sock { width: 66px; height: 66px; }
+  .g-slotcard { width: 168px; padding: 6px 8px; grid-template-columns: 44px 1fr; }
+  .g-slotcard--empty { width: 128px; grid-template-columns: 1fr; padding-left: 24px; }
+  .g-slotcard--buy { width: 118px; }
+  .g-slotcard__img { width: 44px; height: 44px; }
+  .g-res__body { grid-template-columns: 1fr 290px 1fr; }
+}
+
+/* ---------- Stage 7: missions, achievements, crate (layout + motion only) */
+.g-hubcol { width: 300px; flex: none; display: flex; flex-direction: column; gap: 8px; min-height: 0; max-height: 100%; align-self: flex-start; }
+.g-hubcol > section { pointer-events: auto; width: 100%; }
+/* The column never grows past the main area (so never under the slot bar): cards shrink and
+   scroll inside instead. */
+.g-hubcol > section { flex: 0 1 auto; min-height: 0; overflow: hidden; }
+.g-hubcol > .g-hubmissions--mini { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding-block: 6px; }
+.g-hubmissions--mini > [data-action="open-crate"] { align-self: flex-start; }
+.g-hubmissions__mini { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; justify-content: flex-start; white-space: nowrap; }
+.g-hubmissions .by-list { min-height: 0; overflow-y: auto; }
+/* Scrollable list: markers inside the padding so the scroll box does not clip the numbers. */
+.g-welcome .g-howto { min-height: 0; overflow-y: auto; margin-left: 0; padding-left: 18px; }
+.g-hubmissions { display: flex; flex-direction: column; }
+.g-hubmissions .by-list { display: flex; flex-direction: column; gap: 4px; }
+.g-hubmissions__foot { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.g-mission { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'text act' 'bar act'; align-items: center; column-gap: 10px; row-gap: 4px; padding: 8px 10px; }
+.g-mission__text { grid-area: text; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; }
+.g-mission__bar { grid-area: bar; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+.g-mission__act { grid-area: act; display: flex; align-items: center; justify-content: flex-end; min-width: 34px; }
+.g-mission--compact { padding: 6px 8px; column-gap: 8px; }
+.g-mission--compact .g-mission__text { font-size: 13px; }
+.g-mission.is-claimed { opacity: 0.6; }
+.g-reward { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.g-reward .by-chip { padding: 2px 8px; font-size: 12px; }
+.g-missions__panel { width: min(760px, 100%); }
+.g-missions__list { display: flex; flex-direction: column; gap: 6px; }
+.g-missions__list .g-mission { padding: 12px 14px; }
+.g-missions__foot { margin-top: 10px; }
+.g-crate-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.g-ach__panel { width: min(1180px, 100%); display: flex; flex-direction: column; min-height: 0; height: 100%; overflow: hidden; }
+.g-ach__panel { gap: 10px; }
+.g-mission__bar > .by-num { white-space: nowrap; }
+/* summary: count | progress + tier counts | rewards waiting + Claim all */
+.g-achsum { display: flex; align-items: center; gap: 16px; padding: 10px 14px; flex: none; }
+.g-achsum__count { display: flex; flex-direction: column; line-height: 1; }
+.g-achsum__count .by-sub { font-size: 14px; }
+.g-achsum__mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.g-achsum__tiers { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.g-achsum__wait { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; }
+.g-achsum__wait > b { font-size: 16px; }
+/* ready to claim: one row of glowing cards */
+.g-achready { display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 6px 4px 8px; flex: none; }
+.g-achcard { width: 158px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px; text-align: center; }
+.g-achcard__name { font-family: var(--by-font-display); font-weight: 400; font-size: 16px; line-height: 1.05; }
+.g-achcard > .by-sub { flex: 1; line-height: 1.25; }
+/* almost there + group filters */
+.g-achbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: none; }
+.g-achbar .g-filters { margin-bottom: 0; }
+/* the rest: compact rows */
+.g-achlist { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding-right: 4px; }
+.g-achrow { display: grid; grid-template-columns: 36px minmax(0, 1fr) 180px 300px; gap: 12px; align-items: center; padding: 4px 10px; }
+.g-achrow > .by-medal { width: 36px; height: 36px; }
+.g-achrow__text { min-width: 0; display: flex; flex-direction: column; }
+.g-achrow__text b { font-family: var(--by-font-display); font-weight: 400; font-size: 16px; }
+.g-achrow__prog { display: flex; flex-direction: column; gap: 4px; }
+.g-achrow__prog > .by-chip { align-self: flex-start; }
+.g-achrow__rew .g-reward { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+/* "(random kind)" stays in the chip's tooltip, so rows keep to one line. */
+.g-achrow__rew small { display: none; }
+/* Claim moment: a reward label rises and fades from the claim button. */
+.g-pop { position: absolute; z-index: 60; transform: translate(-50%, -100%); padding: 6px 12px; pointer-events: none; white-space: nowrap; animation: g-pop-rise 1.5s var(--by-ease) forwards; }
+@keyframes g-pop-rise { 0% { opacity: 0; transform: translate(-50%, -60%) scale(0.8); } 15% { opacity: 1; transform: translate(-50%, -110%) scale(1.08); } 70% { opacity: 1; transform: translate(-50%, -180%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -230%) scale(1); } }
+/* Post-match crate (results screen). */
+.g-crate { display: inline-block; font-size: 64px; line-height: 1; filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.5)); }
+.g-crate--small { font-size: 34px; }
+.g-crate.is-shaking { animation: g-crate-shake 0.9s ease-in-out; }
+.g-crate.is-open { animation: g-crate-burst 0.45s var(--by-ease) forwards; }
+@keyframes g-crate-shake { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-9deg) scale(1.05); } 30% { transform: rotate(8deg) scale(1.08); } 45% { transform: rotate(-7deg) scale(1.1); } 60% { transform: rotate(6deg) scale(1.14); } 80% { transform: rotate(-3deg) scale(1.2); } }
+@keyframes g-crate-burst { to { transform: scale(1.6); opacity: 0; } }
+.g-crate-loot { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.g-crate-loot > * { animation: g-loot-in 0.4s var(--by-ease) backwards; }
+.g-crate-loot > :nth-child(2) { animation-delay: 0.08s; }
+.g-crate-loot > :nth-child(3) { animation-delay: 0.16s; }
+.g-crate-loot > :nth-child(4) { animation-delay: 0.24s; }
+@keyframes g-loot-in { from { opacity: 0; transform: translateY(14px) scale(0.6); } }
+/* reduced motion (issue #61, ui/motion.ts: the OS preference or the game's own setting) */
+:root.by-calm :is(.g-pop, .g-crate.is-shaking, .g-crate.is-open, .g-crate-loot > *) { animation-duration: 0.01s; }
+
+/* ---------- Stage 9: pilot account chip (top bar, left), its menu, the hub card and dialogs */
+.g-top__left { display: flex; align-items: center; gap: 10px; min-width: 0; justify-self: stretch; }
+.g-top__left > .g-top__tabs { margin-left: auto; }
+.g-acct { position: relative; flex: 0 1 auto; min-width: 0; }
+.g-acct__chip { cursor: pointer; gap: 8px; min-height: 40px; max-width: 210px; padding: 4px 10px 4px 9px; text-align: left; font: inherit; font-family: var(--by-font-display); }
+.g-acct__chip:hover { border-color: rgba(255, 178, 46, 0.55); }
+.g-acct__chip:focus-visible { outline: 3px solid var(--by-accent); outline-offset: 2px; }
+.g-acct__chip[aria-expanded="true"] { border-color: var(--by-accent); }
+.g-acct__icon { font-size: 17px; color: var(--by-accent); line-height: 1; }
+.g-acct__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.g-acct__name { overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+.g-acct__state { font-family: var(--by-font-body); font-weight: 800; font-size: 11px; letter-spacing: 0; color: var(--by-ink-dim); white-space: nowrap; }
+.g-acct__state:not(.is-dim)::before { content: '●'; margin-right: 4px; }
+.g-acct__state.is-good { color: var(--by-good); }
+.g-acct__state.is-warn { color: var(--by-warn); }
+.g-acct__state.is-bad { color: var(--by-bad); }
+.g-acct__state.is-busy { color: var(--by-accent); }
+.g-acct__state.is-busy::before { animation: g-acct-pulse 0.9s ease-in-out infinite alternate; }
+@keyframes g-acct-pulse { from { opacity: 1; } to { opacity: 0.25; } }
+.g-acct__caret { font-size: 11px; opacity: 0.6; }
+.g-acct__menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: 300px; display: flex; flex-direction: column; gap: 10px; }
+.g-acct__menu { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 2px 0 rgba(0, 0, 0, 0.4); }
+.g-acct__menu .by-panel__title { margin-bottom: 0; overflow: hidden; text-overflow: ellipsis; }
+.g-acct__menu .g-acct__btns { flex-direction: column; }
+.g-acct__menu .g-acct__btns .by-btn { width: 100%; }
+.g-acct__long { margin: 0; font-size: 14px; line-height: 1.4; }
+.g-acct__long .g-acct__state { font-size: 13px; margin-right: 4px; }
+.g-acct__btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.g-acct__codeinline { font-family: var(--by-font-display); font-weight: 400; letter-spacing: 1px; color: var(--by-accent); white-space: nowrap; }
+.g-acctnudge { display: flex; flex-direction: column; gap: 6px; }
+.g-acctnudge .by-panel__title { margin-bottom: 0; }
+.g-acctnudge .g-dismiss { margin: 0 0 0 auto; min-height: 24px; width: 26px; height: 26px; padding: 0; order: 3; }
+.g-acctnudge .by-sub { line-height: 1.35; }
+.g-acctnudge .g-acct__btns { margin-top: 4px; }
+.g-acctdlg__box { width: 470px; }
+.g-acctdlg__tabs { display: inline-flex; margin: 0 0 14px; }
+.g-acctdlg__form { display: flex; flex-direction: column; gap: 12px; }
+.g-acctdlg__field { display: flex; flex-direction: column; gap: 4px; }
+.g-acctdlg__field .by-input { width: 100%; box-sizing: border-box; }
+.g-acctdlg__field .by-input.is-bad { border-color: var(--by-bad); }
+.g-acctdlg__field [data-f="code"] { font-family: var(--by-font-display); font-weight: 400; font-size: 19px; letter-spacing: 3px; text-transform: uppercase; }
+.g-acctdlg__field [data-f="server"] { color: var(--by-ink-dim); cursor: default; }
+.g-acctdlg__err { color: var(--by-bad); font-size: 13px; font-weight: 800; }
+.g-acctdlg__err:empty { display: none; }
+.g-acctdlg__hint { font-size: 12px; }
+.g-acctdlg__note { line-height: 1.4; }
+.g-acctdlg__status { min-height: 1.3em; font-weight: 800; color: var(--by-ink-dim); }
+.g-acctdlg__status.is-bad { color: var(--by-bad); }
+.g-acctdlg__form .by-modal__actions { margin-top: 2px; }
+.g-acctcode__box { width: 500px; }
+.g-acctcode__who { margin-top: -4px; }
+.g-acctcode { display: flex; align-items: center; gap: 10px; margin: 12px 0 14px; }
+.g-acctcode__value {
+  flex: 1; min-width: 0; padding: 10px 8px; text-align: center; box-sizing: border-box;
+  font-family: var(--by-font-display); font-size: 34px; letter-spacing: 4px; color: var(--by-accent);
+  background: rgba(0, 0, 0, 0.35); border: 2px dashed rgba(255, 178, 46, 0.5); border-radius: 10px; outline: none;
+}
+.g-acctcode__value:focus { border-style: solid; }
+.g-acctcode__warn { line-height: 1.45; padding: 10px 12px; border-radius: 9px; background: rgba(255, 178, 46, 0.12); border-left: 4px solid var(--by-accent); }
+/* Account panel (issue #33) */
+.g-acct__legacy { color: var(--by-accent); }
+.g-acctset__box { width: 560px; max-height: calc(100vh - 40px); overflow-y: auto; }
+.g-acctset__who { margin-top: -4px; }
+.g-acctset { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 4px; }
+.g-acctset__legacy { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.g-acctset .g-acctdlg__field [data-f="code"] { font-family: var(--by-font-display); font-weight: 400; font-size: 17px; letter-spacing: 3px; text-transform: uppercase; }
+.g-acctset__sec { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.g-acctset__head { font-weight: 800; }
+.g-acctset__row { display: flex; align-items: flex-end; gap: 10px; }
+.g-acctset__row > :first-child { flex: 1; min-width: 0; }
+.g-acctset__row > .by-btn { flex: none; }
+.g-acctset__sec--danger .g-acctset__head { color: var(--by-bad); }
+.g-acctset a { color: var(--by-accent); }
+@media (max-width: 600px) { .g-acctset__row { flex-direction: column; align-items: stretch; } }
+/* Friends panel (issue #123) */
+.g-friends__box { width: 520px; }
+.g-friends .is-disabled { opacity: 0.55; }
+.g-friends__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.g-friends__row { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
+.g-friends__name { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 45%; }
+.g-friends__sub { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.g-friends__btns { display: inline-flex; gap: 6px; flex: none; }
+/* Issue #150: a friend's row is two lines. Line 1: the name (all the room it needs, ellipsised only
+   when really long), the presence and "in your party"; line 2: the buttons, right-aligned. */
+.g-friends__row--friend { display: grid; grid-template-columns: minmax(0, max-content) auto auto 1fr; gap: 4px 10px; }
+.g-friends__row--friend .g-friends__name { max-width: none; }
+.g-friends__row--friend .g-friends__btns { grid-column: 1 / -1; grid-row: 2; justify-self: end; flex-wrap: wrap; justify-content: flex-end; }
+.g-friends__count { display: inline-block; min-width: 1.4em; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); text-align: center; font-size: 12px; }
+.g-friends__seg { display: inline-flex; gap: 6px; }
+.g-friends__guest .g-acct__btns { margin-top: 8px; }
+/* Presence and privacy (issue #124) */
+.g-friends__presence { display: inline-flex; align-items: center; gap: 6px; flex: none; font-size: 13px; white-space: nowrap; color: rgba(255, 255, 255, 0.85); }
+.g-friends__dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); flex: none; }
+.g-friends__presence.is-garage .g-friends__dot, .g-friends__presence.is-lobby .g-friends__dot, .g-friends__presence.is-queue .g-friends__dot { background: var(--by-good); }
+.g-friends__presence.is-battle .g-friends__dot { background: var(--by-accent); }
+.g-friends__presence.is-practice .g-friends__dot { background: var(--by-energy); }
+.g-friends__presence.is-away .g-friends__dot { background: transparent; box-shadow: inset 0 0 0 2px var(--by-accent); }
+.g-friends__row.is-offline .g-friends__name, .g-friends__row.is-offline .g-friends__presence { opacity: 0.6; }
+.g-friends__party { padding: 2px 0 2px 10px; border-left: 3px solid var(--by-good); }
+.g-friends__partyhead { font-size: 12px; }
+.g-friends__online { font-weight: 400; margin-left: 6px; }
+.g-friends__switch { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 2px 0; }
+.g-friends__switchlabel { flex: 1; min-width: 180px; }
+.g-friends__switch .g-acctdlg__hint { flex-basis: 100%; }
+@media (max-width: 600px) { .g-friends__presence { white-space: normal; flex: 1; } }
+.g-acct__menu .by-btn[data-acct="friends"].is-guest { opacity: 0.7; }
+.g-acct__chip { position: relative; }
+.g-acct__badge { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--by-accent); color: var(--by-ink-on-accent); font: 800 12px/18px var(--by-font-body); text-align: center; pointer-events: none; }
+:root.by-calm .g-acct__state.is-busy::before { animation: none; }

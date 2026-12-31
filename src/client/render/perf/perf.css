@@ -1,0 +1,51 @@
+/* Perf overlay and the Auto step-down notice (Stage 10, render/perf/PerfOverlay.ts). */
+
+.perf-ov {
+  /* bottom-left: clear of the garage's robot slots and the battle HUD's weapon cards */
+  position: fixed; left: 8px; bottom: 128px; z-index: 9000;
+  zoom: var(--by-ui-scale, 1);
+  width: 310px; padding: 5px 10px 7px;
+  font-family: var(--by-font-body); font-size: 12.5px; line-height: 1.3; font-weight: 700;
+  font-variant-numeric: tabular-nums; color: var(--by-ink, #fff4dc);
+  background: linear-gradient(180deg, rgba(40, 47, 66, 0.93), rgba(22, 26, 38, 0.9));
+  border: 2px solid #0d1017; border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 3px 0 rgba(0, 0, 0, 0.45), 0 6px 16px rgba(0, 0, 0, 0.3);
+  pointer-events: none; user-select: text;
+}
+.perf-ov__head { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.perf-ov__fps {
+  font-family: var(--by-font-display); font-size: 20px; font-weight: 400; letter-spacing: 0.4px;
+  color: var(--by-good, #74d84a); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+.perf-ov__fps[data-level='warn'] { color: var(--by-warn, #ffcc33); }
+.perf-ov__fps[data-level='bad'] { color: var(--by-bad, #f2513c); }
+.perf-ov__title { flex: 1; color: var(--by-ink-dim, #b9b3a2); text-transform: uppercase; letter-spacing: 1px; font-size: 11px; }
+.perf-ov__copy {
+  pointer-events: auto; cursor: pointer;
+  font-family: var(--by-font-display); font-size: 13px; letter-spacing: 0.4px; color: #2a1a06;
+  padding: 2px 10px; border: 2px solid #4a2a05; border-radius: 7px;
+  background: linear-gradient(180deg, #ffd25a, var(--by-accent, #ffb22e));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 0 rgba(0, 0, 0, 0.45);
+}
+.perf-ov__copy:active { transform: translateY(1px); }
+.perf-ov__row { display: grid; grid-template-columns: 68px 1fr; gap: 6px; }
+.perf-ov__k { color: var(--by-ink-dim, #b9b3a2); }
+.perf-ov__v { overflow-wrap: anywhere; }
+
+.perf-notice {
+  /* under the battle scoreboard */
+  position: absolute; left: 50%; top: 112px; transform: translateX(-50%); z-index: 70;
+  zoom: var(--by-ui-scale, 1);
+  display: flex; align-items: center; gap: 9px;
+  padding: 7px 14px 7px 11px; max-width: calc(100% - 32px);
+  font-family: var(--by-font-display); font-size: 15px; letter-spacing: 0.4px; color: var(--by-ink, #fff4dc);
+  background: linear-gradient(180deg, rgba(51, 61, 87, 0.94), rgba(32, 38, 58, 0.94));
+  border: 2px solid #0e1119; border-radius: 10px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), 0 10px 22px rgba(0, 0, 0, 0.35);
+  pointer-events: none; transition: opacity 0.35s ease;
+}
+.perf-notice::before {
+  content: ''; width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--by-warn, #ffcc33);
+  box-shadow: 0 0 0 3px rgba(255, 204, 51, 0.3), 0 0 8px var(--by-warn, #ffcc33);
+}
+.perf-notice.is-out { opacity: 0; }

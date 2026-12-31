@@ -1,0 +1,72 @@
+/* BOLTYARD — global UI styles. The shared look lives in theme/theme.css (.by-* classes,
+   --by-* variables); the battle HUD styles live in hud/hud.css. This file holds the page base,
+   the match loading screen and the legal links. Colours come from the theme tokens only
+   (tests/designSystem.test.ts, issue #28). */
+@import './theme/theme.css';
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--by-bg); color: var(--by-ink); font-family: var(--by-font-body); }
+button, input, select, textarea { font-family: inherit; }
+#app { position: fixed; inset: 0; }
+#game-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.ui-layer { position: absolute; inset: 0; pointer-events: none; }
+.ui-layer > * { pointer-events: none; }
+/* Modals opened straight on the UI layer (Settings, Custom battle) must take clicks. */
+.ui-layer > .by-modal { pointer-events: auto; }
+
+/* Match loading screen (Stage 11, ui/battle/MatchLoading.ts; rosters, objective and tips: issue #23).
+   Same backdrop, title, wells and bar as the start-up loading screen in index.html (issue #28). */
+.by-loading {
+  position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; overflow-y: auto; pointer-events: auto;
+  color: var(--by-ink); font-family: var(--by-font-body); font-weight: 700;
+  background: var(--by-grain), radial-gradient(ellipse at center, color-mix(in srgb, var(--by-bg) 88%, #fff) 0%, color-mix(in srgb, var(--by-bg) 65%, #000) 75%);
+}
+.by-loading__box { width: min(720px, 92vw); text-align: center; padding: 16px 0; }
+.by-loading__head { display: flex; gap: 18px; align-items: center; text-align: left; margin-bottom: 16px; }
+.by-loading__pic { flex: none; width: 180px; height: 120px; border-radius: 9px; overflow: hidden; border: 2px solid var(--by-edge); background: var(--by-well-top); box-shadow: var(--by-shadow); }
+.by-loading__pic img { display: block; }
+.by-loading__title { min-width: 0; }
+.by-loading__mode { font-family: var(--by-font-display); font-size: 16px; letter-spacing: 2px; text-transform: uppercase; color: var(--by-ink-dim); }
+.by-loading__map { font-family: var(--by-font-display); font-size: clamp(30px, 5vw, 48px); letter-spacing: 3px; text-transform: uppercase; color: var(--by-accent); text-shadow: 0 4px 0 var(--by-outline), 0 8px 18px rgba(0, 0, 0, 0.35); margin: 2px 0 6px; line-height: 1.05; }
+.by-loading__goal { font-size: 15px; line-height: 1.35; color: var(--by-ink); }
+.by-loading__teams { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; text-align: left; }
+.by-loading__team {
+  border-radius: 10px; padding: 8px 10px; border: 2px solid var(--by-edge); border-top: 4px solid var(--by-team-red);
+  background: var(--by-grain), linear-gradient(180deg, color-mix(in srgb, var(--by-panel) 92%, transparent), color-mix(in srgb, var(--by-panel) 80%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), var(--by-shadow);
+}
+.by-loading__team.is-blue { border-top-color: var(--by-team-blue); }
+.by-loading__th { font-family: var(--by-font-display); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--by-team-red-ink); margin-bottom: 4px; }
+.by-loading__team.is-blue .by-loading__th { color: var(--by-team-blue-ink); }
+.by-loading__team ul { list-style: none; margin: 0; padding: 0; }
+.by-loading__row { display: flex; align-items: center; gap: 6px; min-height: 30px; font-size: 14px; }
+.by-loading__row.is-you .by-loading__nm { color: var(--by-accent); }
+.by-loading__row.is-bot .by-loading__nm { color: var(--by-ink-dim); }
+.by-loading__robot { width: 32px; height: 32px; flex: none; margin: -2px 0; }
+.by-loading__nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.by-loading__tag { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--by-ink-dim); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 4px; padding: 0 4px; }
+.by-loading__tag.is-you { color: var(--by-ink-on-accent); background: var(--by-accent); border-color: var(--by-accent); }
+.by-loading__rk { margin-left: auto; }
+.by-loading__st { font-size: 12px; min-width: 64px; text-align: right; color: var(--by-ink-dim); }
+.by-loading__st.is-ready { color: var(--by-good); }
+.by-loading__st.is-loading { color: var(--by-accent); }
+.by-loading__wait { min-height: 1.4em; margin-bottom: 8px; font-size: 16px; color: var(--by-accent); }
+.by-loading__tip { margin-top: 10px; font-size: 14px; color: var(--by-ink-dim); font-style: italic; min-height: 1.4em; }
+@media (max-width: 560px) { .by-loading__head { flex-direction: column; text-align: center; } .by-loading__teams { grid-template-columns: 1fr; } }
+.by-loading__track {
+  height: 14px; border-radius: 7px; overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.4);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.38));
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.by-loading__bar {
+  height: 100%; transform-origin: left; transform: scaleX(0.02); transition: transform 0.25s ease;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0.08) 45%, rgba(0, 0, 0, 0.12) 100%), var(--by-accent);
+}
+.by-loading__label { margin-top: 12px; color: var(--by-ink-dim); min-height: 1.4em; font-size: 15px; }
+:root.by-calm .by-loading__bar { transition: none; }
+
+/* Privacy notice / terms links and the age line (ui/legal.ts, issue #43). */
+.g-legal { margin-top: 10px; text-align: center; font-size: 0.85em; }
+.g-legal a, .g-acctdlg__age a { color: var(--by-ink-dim); text-decoration: underline; }
+.g-legal a:hover, .g-acctdlg__age a:hover { color: var(--by-accent); }
+.g-acctdlg__age { margin-top: 6px; }

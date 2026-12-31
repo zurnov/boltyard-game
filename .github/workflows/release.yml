@@ -1,0 +1,84 @@
+# Release build (issue #42): on a pushed `v*` tag, build the deploy bundle and attach it to a
+# GitHub Release as boltyard-<tag>.zip plus boltyard-<tag>.zip.sha256.
+#
+# The zip holds dist/ and dist-server/ at its root (dist/index.html, dist-server/serve.mjs), the
+# same layout as the boltyard-build.tgz that redeploy.ps1 and agent-deploy.ps1 take, and the
+# boltyard-<commit>.zip files used so far with `update-boltyard.ps1 -Zip`.
+#
+# Deploying stays manual: on the home PC, download the zip, check it against the .sha256 and run
+# the update script (it refuses while players are connected). CI never reaches the server.
+# Uses only the run's own GITHUB_TOKEN; no repository secrets.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write # create the Release and upload its files
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: build:deploy
+        run: npm run build:deploy
+
+      - name: Pack the deploy zip and its checksum
+        run: |
+          zip_name="boltyard-${TAG}.zip"
+          mkdir -p release
+          # -r folders, -X no extra file attributes (uid/gid, timestamps beyond the basic one)
+          zip -r -q -X "release/${zip_name}" dist dist-server
+          # The layout update-boltyard.ps1 -Zip and the deploy scripts expect: only dist/ and
+          # dist-server/ at the root, with the page and the server in them.
+          entries="$(zipinfo -1 "release/${zip_name}")"
+          grep -qx 'dist/index.html' <<<"$entries" || { echo "dist/index.html missing"; exit 1; }
+          grep -qx 'dist-server/serve.mjs' <<<"$entries" || { echo "dist-server/serve.mjs missing"; exit 1; }
+          if grep -vE '^(dist|dist-server)/' <<<"$entries"; then echo "entries outside dist/ and dist-server/"; exit 1; fi
+          (cd release && sha256sum "${zip_name}" > "${zip_name}.sha256")
+          cat "release/${zip_name}.sha256"
+          ls -l release
+
+      # Notes: the CHANGELOG.md section whose heading names this version (`## 0.1.1`,
+      # `## [0.1.1] - …`, `## v0.1.1`); without one, GitHub's generated notes.
+      - name: Release notes
+        run: |
+          version="${TAG#v}"
+          : > release-notes.md
+          if [ -f CHANGELOG.md ]; then
+            awk -v v="$version" '
+              /^## / { if (found) exit; h = $0; gsub(/\[|\]/, "", h); split(h, w, " "); x = w[2]; sub(/^v/, "", x); if (x == v) { found = 1; next } }
+              found { print }
+            ' CHANGELOG.md > release-notes.md
+          fi
+          if [ -s release-notes.md ]; then echo "notes from CHANGELOG.md:"; cat release-notes.md; else echo "no CHANGELOG.md section for ${version}; using generated notes"; fi
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=(--verify-tag --title "BOLTYARD ${TAG}")
+          if [ -s release-notes.md ]; then args+=(--notes-file release-notes.md); else args+=(--generate-notes); fi
+          # v0.1.1-rc1 and other tags with a suffix are pre-releases
+          if [[ "${TAG}" == *-* ]]; then args+=(--prerelease); fi
+          gh release create "${TAG}" "release/boltyard-${TAG}.zip" "release/boltyard-${TAG}.zip.sha256" "${args[@]}"

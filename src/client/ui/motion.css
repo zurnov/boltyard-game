@@ -1,0 +1,21 @@
+/* Reduced motion (issue #61, ui/motion.ts): <html class="by-calm"> while the OS asks for reduced
+   motion (Settings → Accessibility → Reduced motion: Auto) or the player turned it On. The HUD's
+   looping pulses, blinks and crawling stripes stop; their colours still mark the alert. Rules for
+   other screens sit with their own styles (theme.css, garage.css, online.css, callouts.css). */
+:root.by-calm :is(
+  .hbar-en.low .hbar-fill,
+  .buff.bad,
+  .obj.st-carried, .obj.st-planted, .obj.st-taken,
+  .clock.hurry .clock-time,
+  .hk-m.holding .hk-fill,
+  .hk-chip.st-contested,
+  .hk-alert.bad,
+  .hk-you.st-theirs, .hk-you.st-contested,
+  .om.contested .om-i,
+  .wpn.dry .wpn-cnt,
+  .wpn.beam.live .wpn-ammo i,
+  .warn,
+  .vig-low.on,
+  .board .alert .tn .tn-score,
+  .g-spot__ring
+) { animation: none; }
